@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme colors (default) */
+    --background: 220 14% 9%;
+    --surface: 220 14% 12%;
+    --surface-light: 220 14% 16%;
+    --surface-dark: 220 14% 6%;
+    --text-primary: 0 0% 98%;
+    --text-secondary: 220 5% 70%;
+    --text-tertiary: 220 5% 50%;
+    --primary: 210 100% 60%;
+    --primary-light: 210 100% 70%;
+    --primary-dark: 210 100% 50%;
+    --accent: 280 80% 65%;
+    --success: 145 70% 50%;
+    --warning: 40 100% 60%;
+    --danger: 0 85% 60%;
+    --border: 220 14% 20%;
+    --border-light: 220 14% 25%;
+    --border-dark: 220 14% 15%;
+    --radius: 0.75rem;
+    --radius-sm: 0.375rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.7);
+    --shadow-inner: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-text-primary antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-light rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-tertiary;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-surface/80 border border-border-light;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-xl p-4 shadow;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-border-light hover:shadow-lg;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-light active:bg-primary-dark;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface text-text-primary border border-border hover:bg-surface-light;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:text-text-primary hover:bg-surface;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-4 py-3 text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-medium bg-surface-light text-text-secondary border border-border;
+  }
+
+  .tag-selected {
+    @apply tag bg-primary/20 text-primary border-primary/30;
+  }
+
+  .tag-web-canvas {
+    @apply absolute inset-0 overflow-hidden touch-none;
+  }
+
+  .bottom-sheet {
+    @apply fixed left-0 right-0 bg-surface border-t border-border rounded-t-2xl shadow-lg z-50;
+  }
+
+  .search-tray {
+    @apply absolute top-0 left-0 right-0 bg-surface border-b border-border shadow-lg z-40;
+  }
+
+  .fab {
+    @apply fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105 active:scale-95;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tap-highlight-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-gpu {
+    transform: translate3d(0, 0, 0);
+  }
+}

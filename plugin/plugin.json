@@ -1,0 +1,61 @@
+{
+  "name": "strands",
+  "version": "1.0.0",
+  "description": "Personal knowledge capture with AI enrichment and tag-centric navigation",
+  "author": "OpenClaw Team",
+  "openclaw_version": ">=1.0.0",
+  "entry_point": "./dist/index.js",
+  "tools": [
+    "create_strand",
+    "search_strands",
+    "get_strand",
+    "get_tag_stats",
+    "import_from_openclaw_chat",
+    "list_available_chats",
+    "revoke_chat_consent",
+    "get_import_status"
+  ],
+  "ui_server": {
+    "enabled": true,
+    "port": 8765,
+    "static_dir": "../ui/dist"
+  },
+  "permissions": [
+    "memory:read",
+    "memory:write",
+    "ai:enrich",
+    "chat:read"
+  ],
+  "config_schema": {
+    "api_host": {
+      "type": "string",
+      "default": "127.0.0.1",
+      "description": "Host to bind the API server to"
+    },
+    "api_port": {
+      "type": "number",
+      "default": 8765,
+      "description": "Port to bind the API server to"
+    },
+    "enable_ui_server": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to start the web UI server"
+    },
+    "enable_chat_import": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to enable chat import features"
+    },
+    "max_tags_rendered": {
+      "type": "number",
+      "default": 500,
+      "description": "Maximum number of tags to render in the tag web"
+    },
+    "tag_stats_cache_ttl": {
+      "type": "number",
+      "default": 300,
+      "description": "Tag statistics cache TTL in seconds"
+    }
+  }
+}
