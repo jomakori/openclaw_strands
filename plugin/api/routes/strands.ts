@@ -13,13 +13,13 @@ import { get_strand } from '../../tools/get_strand';
 const router = Router();
 
 // Validation schemas for API requests
-const CreateStrandAPISchema = CreateStrandInputSchema.omit({}).partial({
+const CreateStrandAPISchema = CreateStrandInputSchema.extend({}).partial({
   tags: true,
   external_url: true,
   metadata: true,
 });
 
-const SearchStrandsAPISchema = SearchStrandsInputSchema.omit({}).partial({
+const SearchStrandsAPISchema = SearchStrandsInputSchema.extend({}).partial({
   query: true,
   tags: true,
   limit: true,
@@ -39,8 +39,16 @@ router.post('/', async (req: Request, res: Response) => {
     // Validate request body
     const validated = CreateStrandAPISchema.parse(req.body);
     
+    // Provide defaults for optional fields
+    const createStrandData = {
+      ...validated,
+      tags: validated.tags || [],
+      external_url: validated.external_url || null,
+      metadata: validated.metadata || {},
+    };
+    
     // Call the tool
-    const result = await create_strand(validated);
+    const result = await create_strand(createStrandData);
     
     res.status(201).json({
       success: true,
@@ -92,8 +100,18 @@ router.get('/search', async (req: Request, res: Response) => {
     // Validate query parameters
     const validated = SearchStrandsAPISchema.parse(queryParams);
     
+    // Provide defaults for optional fields
+    const searchData = {
+      ...validated,
+      tags: validated.tags || [],
+      query: validated.query || '',
+      limit: validated.limit || 20,
+      sort_by: validated.sort_by || 'created_at',
+      sort_order: validated.sort_order || 'desc',
+    };
+    
     // Call the tool
-    const result = await search_strands(validated);
+    const result = await search_strands(searchData);
     
     res.json({
       success: true,

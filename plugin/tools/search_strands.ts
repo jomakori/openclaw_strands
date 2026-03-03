@@ -67,8 +67,9 @@ export async function search_strands(input: SearchStrandsInput): Promise<SearchS
   // Build sort options
   const sort: Record<string, 1 | -1> = {};
   if (validated.sort_by === 'relevance' && validated.query.trim()) {
-    // For relevance sorting with text search, use text score
-    sort.$textScore = { $meta: 'textScore' };
+    // For relevance sorting with text search, we can't use textScore in mock
+    // Use created_at desc as fallback for mock implementation
+    sort.created_at = -1;
   } else {
     // For other sorts, use the specified field
     sort[validated.sort_by] = validated.sort_order === 'asc' ? 1 : -1;

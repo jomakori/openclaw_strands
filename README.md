@@ -2,63 +2,105 @@
 
 **Strands** is a personal knowledge capture system with a tag‑centric web UI and an OpenClaw backend plugin. It enables you to capture, organize, and visualize your thoughts, notes, and conversations as "strands" – lightweight knowledge items connected by tags.
 
-## Project Overview
+## Project Overview & Purpose
+
+The system is designed to bridge the gap between ephemeral conversations and persistent, structured knowledge. It provides:
+
+- **Capture**: Import conversations from OpenClaw chat as strands.
+- **Organize**: Tag strands with automatically extracted or manually assigned tags.
+- **Visualize**: Navigate through a force‑directed tag web that reveals connections between topics.
+- **Retrieve**: Search and filter strands by tags, content, or metadata.
 
 The project consists of two main components:
 
-1. **Plugin Backend** – A Node.js/Express API server that provides CRUD operations for strands and tags, plus OpenClaw tools for integration with AI chat platforms.
+1. **Plugin Backend** – A Node.js/Express API server that provides CRUD operations for strands and tags, plus OpenClaw tools for integration with chat platforms.
 2. **UI Frontend** – A modern, mobile‑first React dashboard with an interactive tag‑web visualization, gesture‑based navigation, and SwiftUI‑inspired design.
 
 Together they form a complete system for personal knowledge management that is both powerful and delightful to use.
 
-## Key Features
+## Key Architectural Decisions & Patterns
 
-### Backend Plugin
-- **REST API** – Full CRUD for strands and tags
-- **OpenClaw Tools** – 8 tools for creating, searching, importing, and managing strands
-- **Chat Import** – Import conversations from OpenClaw chat as strands
-- **AI Enrichment** – Automatic tag extraction and content enrichment
-- **Configuration** – Environment‑based configuration with Zod validation
+### Backend Architecture
+- **Express + TypeScript**: Lightweight, type‑safe API server.
+- **Modular Structure**: Separation of routes, models, services, and tools.
+- **Configuration Management**: Environment‑based configuration with Zod validation (`plugin/config.ts`).
+- **OpenClaw Tool Integration**: Eight tools expose backend functionality to the OpenClaw assistant (create, search, import, etc.).
+- **In‑Memory Storage**: Data is stored in memory (arrays) for simplicity; no database dependency.
 
-### UI Dashboard
-- **Tag‑Centric Navigation** – Visualize tags as an interactive force‑directed graph
-- **Gesture‑Based Interaction** – Pan, zoom, pull‑down search, draggable bottom sheet
-- **SwiftUI‑Inspired Design** – Dark theme, smooth animations, clean typography
-- **Mobile‑First Responsive** – Works flawlessly on phones, tablets, and desktops
-- **Real‑Time Search** – Instant filtering across hundreds of tags
-- **Spring Animations** – Physics‑based animations using Framer Motion
-- **TypeScript** – Full type safety across the entire codebase
+### Frontend Architecture
+- **React + TypeScript + Vite**: Modern toolchain with hot module replacement.
+- **Zustand State Management**: Lightweight stores for strands, tags, and UI state.
+- **Component‑Based Design**: Reusable, composable components (TagWebCanvas, BottomSheet, SearchTray, etc.).
+- **Gesture‑First Interaction**: Uses `@use‑gesture/react` for pan, zoom, pull‑down search, and draggable bottom sheet.
+- **Framer Motion Animations**: Physics‑based spring animations for smooth, natural motion.
+- **Tailwind CSS**: Utility‑first styling with a custom dark theme.
 
-## Architecture
+### Data Flow
+1. User interacts with UI (clicks tag, searches, adds strand).
+2. UI dispatches API calls to backend via `src/api/client.ts`.
+3. Backend processes request, updates in‑memory stores, returns response.
+4. UI updates Zustand stores, which trigger re‑renders.
+5. Visualizations (tag web, strand list) reflect the new state.
 
+### Tag‑Web Visualization
+- **Force‑Directed Layout**: Custom D3‑inspired layout algorithm (`ui/src/components/TagWebCanvas/layout.ts`).
+- **Collision Detection**: Prevents overlapping nodes using `utils/collision.ts`.
+- **Interactive Physics**: Nodes repel/attract based on tag relationships.
+- **Canvas Rendering**: High‑performance rendering via HTML5 Canvas (not SVG).
+
+## Important Implementation Details & Conventions
+
+### Code Organization
 ```
 openclaw_strands/
-├── plugin/                     # Backend plugin (Node.js + Express)
+├── plugin/                     # Backend plugin
 │   ├── api/                   # Express server & route handlers
-│   ├── models/                # TypeScript data models
+│   ├── models/                # TypeScript data models (Strand, Tag, Chat)
 │   ├── services/              # Business logic (enrichment, import)
 │   ├── tools/                 # OpenClaw tool implementations
 │   ├── utils/                 # Utilities (OpenClaw client)
 │   └── config.ts              # Configuration schema
-├── ui/                        # React frontend (Vite + TypeScript)
+├── ui/                        # React frontend
 │   ├── src/
-│   │   ├── components/        # React components (TagWebCanvas, BottomSheet, etc.)
+│   │   ├── components/        # React components
 │   │   ├── hooks/            # Custom hooks (useGestures, useStrands, etc.)
 │   │   ├── stores/           # Zustand state stores
 │   │   ├── api/              # API client & service functions
 │   │   ├── styles/           # Global CSS & design tokens
 │   │   └── utils/            # Utilities (spring physics, collision detection)
-│   ├── public/
 │   └── configuration files
-├── plans/                     # Planning and design documents
-└── documentation/             # Project documentation (this README, guides, checklists)
 ```
 
-## Quick Start
+### TypeScript Conventions
+- Strict mode enabled across both projects.
+- Interfaces over types for object shapes.
+- Named exports preferred over default exports.
+- Barrel files (`index.ts`) for clean imports.
 
-Want to get up and running in 5 minutes? Follow the [Quick Start Guide](QUICK_START.md).
+### State Management (UI)
+- **Strands Store** (`stores/strandsStore.ts`): Holds all strands, loading states, and CRUD actions.
+- **Tags Store** (`stores/tagsStore.ts`): Holds tags, tag stats, and tag‑related actions.
+- **UI Store** (`stores/uiStore.ts`): Manages modal visibility, search query, selected strand, etc.
 
-1. **Clone the repository** (if not already)
+### API Design
+- RESTful endpoints under `/api/strands`, `/api/tags`.
+- Consistent error handling with status codes and JSON error messages.
+- CORS enabled for local development.
+
+### Styling
+- Design tokens defined in `src/styles/theme.ts`.
+- Global styles in `src/styles/globals.css`.
+- Responsive breakpoints follow Tailwind’s mobile‑first approach.
+
+## Setup & Development Instructions
+
+### Prerequisites
+- Node.js 18+
+- npm (or yarn/pnpm)
+- Git
+
+### Quick Start
+1. **Clone the repository** (if not already).
 2. **Start the plugin backend**:
    ```bash
    cd plugin
@@ -71,86 +113,78 @@ Want to get up and running in 5 minutes? Follow the [Quick Start Guide](QUICK_ST
    npm install
    npm run dev
    ```
-4. **Open your browser** to `http://localhost:5173`
+4. **Open your browser** to `http://localhost:5173`.
 
-## Documentation
-
-| Document | Purpose |
-|----------|---------|
-| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Executive summary, implementation status, known issues, next steps |
-| [QUICK_START.md](QUICK_START.md) | Step‑by‑step setup instructions and troubleshooting |
-| [INTEGRATION_CHECKLIST.md](INTEGRATION_CHECKLIST.md) | End‑to‑end integration testing checklist and validation criteria |
-| [DEVELOPMENT.md](DEVELOPMENT.md) | Detailed development workflows, environment setup, and scripts |
-| [TESTING.md](TESTING.md) | Manual testing procedures, component‑level test scenarios |
-| [ui/ARCHITECTURE.md](ui/ARCHITECTURE.md) | UI architecture, component hierarchy, state management flow |
-| [plans/ARCHITECTURE.md](plans/ARCHITECTURE.md) | High‑level system architecture and design decisions |
-
-## Development Workflow
-
-### Prerequisites
-- Node.js 18+
-- npm (or yarn/pnpm)
-- Git
-
-### Setting Up for Development
-1. Fork/clone the repository.
-2. Install dependencies for both plugin and UI:
-   ```bash
-   cd plugin && npm install
-   cd ../ui && npm install
-   ```
-3. Copy environment files:
-   ```bash
-   cp ui/.env.example ui/.env.local
-   ```
-4. Start both servers in separate terminals:
-   ```bash
-   # Terminal 1
-   cd plugin && npm run dev
-
-   # Terminal 2
-   cd ui && npm run dev
-   ```
-5. Open `http://localhost:5173` and start coding.
+### Environment Configuration
+- Backend: No environment variables required for basic operation.
+- Frontend: Copy `ui/.env.example` to `ui/.env.local` if you need to customize API base URL.
 
 ### Available Scripts
 
 #### Plugin
-- `npm run dev` – Start development server with hot reload
-- `npm run build` – Compile TypeScript to `dist/`
-- `npm start` – Run the compiled server
+- `npm run dev` – Start development server with hot reload.
+- `npm run build` – Compile TypeScript to `dist/`.
+- `npm start` – Run the compiled server.
 
 #### UI
-- `npm run dev` – Start Vite dev server
-- `npm run build` – Build for production (outputs to `dist/`)
-- `npm run preview` – Preview production build locally
-- `npm run lint` – Run ESLint
-- `npm run type-check` – TypeScript type checking
+- `npm run dev` – Start Vite dev server.
+- `npm run build` – Build for production (outputs to `dist/`).
+- `npm run preview` – Preview production build locally.
+- `npm run lint` – Run ESLint.
+- `npm run type-check` – TypeScript type checking.
 
-### Code Style
-- TypeScript strict mode enabled
-- ESLint configuration for consistent code style
-- Prettier formatting (if configured)
-- Functional components with hooks
-- Named exports over default exports
+### Development Workflow
+1. Make changes in the appropriate component/service.
+2. Ensure TypeScript compiles without errors (`npm run type-check` in both directories).
+3. Test manually in the browser (no automated test suite yet).
+4. Update documentation if needed.
 
-## Contributing
+## Known Issues & Technical Debt
 
-We welcome contributions! Please follow these steps:
+### Performance
+- Tag‑web layout can become sluggish with >200 tags (layout algorithm is O(n²) in worst case).
+- In‑memory storage limits scalability; strands and tags are lost on server restart.
 
-1. **Fork** the repository and create a feature branch.
-2. **Make your changes** following the existing code style.
-3. **Write tests** if applicable (manual testing described in `TESTING.md`).
-4. **Update documentation** as needed.
-5. **Submit a pull request** with a clear description of the changes.
+### UI/UX
+- Mobile gesture conflicts: pull‑down search sometimes interferes with page scroll.
+- Strand detail bottom sheet does not remember its position after closing.
+- No offline support; requires backend to be running.
 
-Before submitting, run the integration checklist (`INTEGRATION_CHECKLIST.md`) to ensure your changes don’t break existing functionality.
+### Backend
+- No authentication/authorization – anyone on the network can access the API.
+- No persistence layer – data loss on server restart.
+- Error handling is basic; some edge cases may cause unhandled exceptions.
 
-## Project Status
+### Code Quality
+- Limited test coverage (manual testing only).
+- Some components are large and could be split (e.g., `TagWebCanvas.tsx`).
+- Magic numbers in layout and physics calculations.
 
-The project is **feature‑complete** and ready for integration testing. Both the UI and plugin have been implemented according to the original architecture plan. The next phase is end‑to‑end testing, performance optimization, and production deployment.
+## Future Iteration Guidelines
 
-See [PROJECT_STATUS.md](PROJECT_STATUS.md) for a detailed breakdown of what’s been implemented, known issues, and next steps.
+### Short‑Term (Next Iteration)
+1. **Add Persistence**: Integrate a lightweight database (SQLite or Redis) to preserve strands across restarts.
+2. **Improve Tag‑Web Performance**: Implement spatial partitioning for collision detection; consider Web Workers for layout computation.
+3. **Enhance Gesture Handling**: Refine gesture detectors to reduce conflicts; add haptic feedback on mobile.
+4. **Basic Authentication**: Add simple API key or session‑based auth for multi‑user scenarios.
+
+### Medium‑Term
+1. **Export/Import**: Allow users to export strands as JSON or markdown.
+2. **Tag Hierarchies**: Support nested tags (parent‑child relationships).
+3. **Advanced Search**: Full‑text search across strand content, fuzzy tag matching.
+4. **Plugin Ecosystem**: Enable third‑party plugins for additional data sources (Obsidian, Notion, etc.).
+
+### Long‑Term
+1. **Collaborative Features**: Shared tag webs, strand commenting, real‑time updates.
+2. **Automated Insights**: Cluster analysis, topic trend detection, automatic summarization.
+3. **Cross‑Platform Clients**: Native mobile apps (React Native) and desktop (Electron/Tauri).
+4. **Self‑Hosted Deployment**: Docker‑based deployment with PostgreSQL and Redis.
+
+### When Starting a New Iteration
+- Review this README and the `plans/` directory for historical context.
+- Check `PROJECT_STATUS.md` (if it exists) for the latest status.
+- Run the integration checklist (`INTEGRATION_CHECKLIST.md`) to validate core functionality.
+- Update this memory template with new architectural decisions and known issues.
 
 ## License
 
@@ -158,10 +192,10 @@ MIT – see LICENSE file (if present).
 
 ## Acknowledgments
 
-- **OpenClaw** for providing the plugin infrastructure and AI integration
-- **Framer Motion** and **@use‑gesture/react** for making advanced animations and gestures accessible
-- **Tailwind CSS** for enabling rapid, consistent UI development
-- **SwiftUI** for design inspiration
+- **OpenClaw** for providing the plugin infrastructure and integration capabilities.
+- **Framer Motion** and **@use‑gesture/react** for making advanced animations and gestures accessible.
+- **Tailwind CSS** for enabling rapid, consistent UI development.
+- **SwiftUI** for design inspiration.
 
 ---
 
