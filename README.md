@@ -199,5 +199,5 @@ MIT – see LICENSE file (if present).
 
 ---
 
-*Strands is a personal knowledge capture system built by the OpenClaw team.*  
+*Strands is a personal knowledge capture system built by the OpenClaw team.*
 *Last Updated: 2026‑03‑02*

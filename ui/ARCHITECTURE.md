@@ -208,4 +208,4 @@ Respects `prefers‑reduced‑motion` media query by disabling spring animations
 
 ---
 
-*Last updated: March 2026*
+_Last updated: March 2026_

@@ -1,7 +1,13 @@
-import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
-import { searchStrands, createStrand, getStrand, updateStrand, deleteStrand } from '../api/strands';
-import type { Strand, StrandsStore, CreateStrandInput } from '../types';
+import { create } from "zustand";
+import { devtools } from "zustand/middleware";
+import {
+  searchStrands,
+  createStrand,
+  getStrand,
+  updateStrand,
+  deleteStrand,
+} from "../api/strands";
+import type { Strand, StrandsStore, CreateStrandInput } from "../types";
 
 const initialState: StrandsStore = {
   strands: new Map(),
@@ -9,7 +15,7 @@ const initialState: StrandsStore = {
   isLoading: false,
   error: null,
   fetchStrands: async () => {},
-  createStrand: async () => '',
+  createStrand: async () => "",
   getStrand: () => undefined,
   clearSearch: () => {},
   clearError: () => {},
@@ -22,7 +28,7 @@ export const strandsStore = create<StrandsStore>()(
       ...initialState,
 
       // Fetch strands with search
-      fetchStrands: async (query = '', tags: string[] = []) => {
+      fetchStrands: async (query = "", tags: string[] = []) => {
         set({ isLoading: true, error: null });
         try {
           const result = await searchStrands({ query, tags });
@@ -48,13 +54,19 @@ export const strandsStore = create<StrandsStore>()(
           return result.strand_id;
         } catch (error) {
           set({ error: (error as Error).message, isLoading: false });
-          throw error;
+          // Do not throw to keep consistency with fetchStrands error handling
+          return "";
         }
       },
 
       // Get a single strand (from cache or fetch)
       getStrand: (id: string) => {
         return get().strands.get(id);
+      },
+
+      // Clear search results
+      clearSearch: () => {
+        set({ searchResults: [] });
       },
 
       // Fetch a single strand by ID (force refresh)
@@ -108,6 +120,6 @@ export const strandsStore = create<StrandsStore>()(
       // Reset to initial state
       reset: () => set(initialState),
     }),
-    { name: 'strands-store' }
-  )
+    { name: "strands-store" },
+  ),
 );

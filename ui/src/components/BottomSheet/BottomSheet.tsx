@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useSpring } from 'framer-motion';
-import { useGesture } from '@use-gesture/react';
-import { useUIStore, useTagsStore } from '../../stores';
+import { useEffect, useRef, useState } from "react";
+import { motion, useSpring } from "framer-motion";
+import { useGesture } from "@use-gesture/react";
+import { useUIStore, useTagsStore } from "../../stores";
 
 const DETENT_HEIGHTS = {
-  peek: 120,   // px
-  half: 0.5,   // fraction of screen height
-  full: 0.9,   // fraction of screen height
+  peek: 120, // px
+  half: 0.5, // fraction of screen height
+  full: 0.9, // fraction of screen height
 };
 
 const SNAP_THRESHOLD = 0.1; // fraction of screen height
@@ -27,7 +27,7 @@ export default function BottomSheet() {
   // Convert detent to pixel height
   const detentToPixels = (detent: keyof typeof DETENT_HEIGHTS) => {
     const value = DETENT_HEIGHTS[detent];
-    return typeof value === 'number' && value < 1
+    return typeof value === "number" && value < 1
       ? value * screenHeight
       : value;
   };
@@ -60,8 +60,8 @@ export default function BottomSheet() {
   // Update screen height on resize
   useEffect(() => {
     const handleResize = () => setScreenHeight(window.innerHeight);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   // Fetch tags when sheet opens with a selected tag
@@ -74,7 +74,12 @@ export default function BottomSheet() {
   // Drag gesture
   const bindGestures = useGesture(
     {
-      onDrag: ({ movement: [, my], last, velocity: [, vy], direction: [, dy] }) => {
+      onDrag: ({
+        movement: [, my],
+        last,
+        velocity: [, vy],
+        direction: [, dy],
+      }) => {
         setIsDragging(true);
         const newHeight = Math.max(0, targetHeight - my);
         springHeight.set(newHeight);
@@ -96,13 +101,13 @@ export default function BottomSheet() {
           if (Math.abs(vy) > 0.5) {
             if (dy > 0) {
               // Swiping down
-              if (currentFraction > halfFraction) snapTo('full');
-              else if (currentFraction > peekFraction) snapTo('half');
-              else snapTo('peek');
+              if (currentFraction > halfFraction) snapTo("full");
+              else if (currentFraction > peekFraction) snapTo("half");
+              else snapTo("peek");
             } else {
               // Swiping up
-              if (currentFraction < halfFraction) snapTo('half');
-              else snapTo('full');
+              if (currentFraction < halfFraction) snapTo("half");
+              else snapTo("full");
             }
           } else {
             // Snap to nearest detent
@@ -112,7 +117,7 @@ export default function BottomSheet() {
               full: Math.abs(currentFraction - fullFraction),
             };
             const closest = Object.entries(distances).reduce((a, b) =>
-              a[1] < b[1] ? a : b
+              a[1] < b[1] ? a : b,
             )[0] as keyof typeof DETENT_HEIGHTS;
             snapTo(closest);
           }
@@ -123,12 +128,12 @@ export default function BottomSheet() {
     },
     {
       drag: {
-        axis: 'y',
+        axis: "y",
         from: () => [0, targetHeight - springHeight.get()],
         bounds: { top: 0, bottom: screenHeight - DETENT_HEIGHTS.peek },
         rubberband: true,
       },
-    }
+    },
   );
 
   if (!bottomSheetOpen) return null;
@@ -167,7 +172,7 @@ export default function BottomSheet() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-xl font-semibold">
-                {selectedTag ? `#${selectedTag}` : 'Tag Details'}
+                {selectedTag ? `#${selectedTag}` : "Tag Details"}
               </h3>
               {selectedTagStat && (
                 <p className="text-sm text-text-secondary mt-1">
@@ -198,13 +203,13 @@ export default function BottomSheet() {
 
           {/* Detent controls */}
           <div className="flex gap-2 mb-6">
-            {(['peek', 'half', 'full'] as const).map((detent) => (
+            {(["peek", "half", "full"] as const).map((detent) => (
               <button
                 key={detent}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
                   bottomSheetDetent === detent
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-surface-hover text-text-secondary'
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-surface-hover text-text-secondary"
                 }`}
                 onClick={() => setBottomSheetDetent(detent)}
               >

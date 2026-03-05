@@ -2,36 +2,36 @@
 export interface Strand {
   id: string;
   raw_content: string;
-  content_type: 'text' | 'image' | 'link' | 'file';
-  
+  content_type: "text" | "image" | "link" | "file";
+
   // AI-enriched fields
   summary: string | null;
   tags: string[];
-  
+
   // Metadata
-  source: 'manual' | 'whatsapp' | 'telegram' | 'slack' | 'import' | 'api';
-  created_at: string;  // ISO 8601
-  enriched_at: string | null;  // ISO 8601
-  
+  source: "manual" | "whatsapp" | "telegram" | "slack" | "import" | "api";
+  created_at: string; // ISO 8601
+  enriched_at: string | null; // ISO 8601
+
   metadata: {
     // For chat imports
     chat_id?: string;
     chat_name?: string;
     sender?: string;
-    
+
     // For links
     url?: string;
     title?: string;
-    
+
     // For files
     file_path?: string;
     file_type?: string;
-    
+
     // Custom fields
     [key: string]: any;
   };
-  
-  user_id?: string;  // For multi-user support (future)
+
+  user_id?: string; // For multi-user support (future)
 }
 
 // Tag statistics
@@ -39,14 +39,14 @@ export interface TagStat {
   tag: string;
   count: number;
   last_used_at: string | null;
-  ai_generated?: boolean;  // Future: track provenance
+  ai_generated?: boolean; // Future: track provenance
 }
 
 // API request/response types
 export interface CreateStrandInput {
   raw_content: string;
-  content_type?: 'text' | 'image' | 'link' | 'file';
-  source?: 'manual' | 'whatsapp' | 'telegram' | 'slack' | 'import' | 'api';
+  content_type?: "text" | "image" | "link" | "file";
+  source?: "manual" | "whatsapp" | "telegram" | "slack" | "import" | "api";
   metadata?: Record<string, any>;
 }
 
@@ -75,7 +75,14 @@ export interface GetTagStatsOutput {
 
 // Chat import types
 export interface ChatImportRequest {
-  platform: 'whatsapp' | 'telegram' | 'slack' | 'discord' | 'imessage' | 'signal' | 'email';
+  platform:
+    | "whatsapp"
+    | "telegram"
+    | "slack"
+    | "discord"
+    | "imessage"
+    | "signal"
+    | "email";
   chat_id: string;
   chat_name: string;
   filters?: {
@@ -86,7 +93,7 @@ export interface ChatImportRequest {
     sender_filter?: string[];
     max_messages?: number;
   };
-  create_strand_per: 'message' | 'conversation' | 'day';
+  create_strand_per: "message" | "conversation" | "day";
   sync_enabled?: boolean;
   sync_interval_hours?: number;
 }
@@ -98,11 +105,11 @@ export interface ChatImportResponse {
   enrichment_queued: number;
   chat_name: string;
   platform: string;
-  sync_status?: 'active' | 'disabled';
+  sync_status?: "active" | "disabled";
 }
 
 // UI state types
-export type BottomSheetDetent = 'peek' | 'half' | 'full';
+export type BottomSheetDetent = "peek" | "half" | "full";
 
 export interface UIState {
   searchTrayOpen: boolean;

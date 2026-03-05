@@ -1,6 +1,10 @@
-import { useEffect, useState, useCallback } from 'react';
-import { searchStrands, createStrand as apiCreateStrand, getStrand as apiGetStrand } from '../api/strands';
-import { Strand, SearchStrandsInput, CreateStrandInput } from '../types';
+import { useEffect, useState, useCallback } from "react";
+import {
+  searchStrands,
+  createStrand as apiCreateStrand,
+  getStrand as apiGetStrand,
+} from "../api/strands";
+import { Strand, SearchStrandsInput, CreateStrandInput } from "../types";
 
 export interface UseStrandsOptions {
   query?: string;
@@ -35,12 +39,7 @@ export interface UseStrandsReturn {
  * A hook for fetching, creating, and managing strands with pagination support.
  */
 export function useStrands(options: UseStrandsOptions = {}): UseStrandsReturn {
-  const {
-    query = '',
-    tags = [],
-    limit = 20,
-    autoFetch = true,
-  } = options;
+  const { query = "", tags = [], limit = 20, autoFetch = true } = options;
 
   const [strands, setStrands] = useState<Strand[]>([]);
   const [strand, setStrand] = useState<Strand | null>(null);
@@ -52,65 +51,86 @@ export function useStrands(options: UseStrandsOptions = {}): UseStrandsReturn {
   const [total, setTotal] = useState(0);
   const [hasMore, setHasMore] = useState(true);
 
-  const fetchStrands = useCallback(async (overrideOptions?: SearchStrandsInput) => {
-    const effectiveQuery = overrideOptions?.query ?? query;
-    const effectiveTags = overrideOptions?.tags ?? tags;
-    const effectiveLimit = overrideOptions?.limit ?? limit;
-    const effectiveCursor = overrideOptions?.cursor ?? undefined;
+  const fetchStrands = useCallback(
+    async (overrideOptions?: SearchStrandsInput) => {
+      const effectiveQuery = overrideOptions?.query ?? query;
+      const effectiveTags = overrideOptions?.tags ?? tags;
+      const effectiveLimit = overrideOptions?.limit ?? limit;
+      const effectiveCursor = overrideOptions?.cursor ?? undefined;
 
-    // If cursor is undefined, we're starting a new search
-    if (effectiveCursor === undefined) {
-      setIsLoading(true);
-    } else {
-      setIsFetching(true);
-    }
-    setError(null);
-
-    try {
-      const result = await searchStrands({
-        query: effectiveQuery,
-        tags: effectiveTags,
-        limit: effectiveLimit,
-        cursor: effectiveCursor,
-      });
+      // If cursor is undefined, we're starting a new search
       if (effectiveCursor === undefined) {
-        setStrands(result.strands);
+        setIsLoading(true);
       } else {
-        setStrands((prev) => [...prev, ...result.strands]);
+        setIsFetching(true);
       }
-      setCursor(result.cursor);
-      setTotal(result.total);
-      setHasMore(result.cursor !== null && result.strands.length === effectiveLimit);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch strands');
-      console.error('Failed to fetch strands:', err);
-    } finally {
-      setIsLoading(false);
-      setIsFetching(false);
-    }
-  }, [query, tags, limit]);
+      setError(null);
+
+      try {
+        const result = await searchStrands({
+          query: effectiveQuery,
+          tags: effectiveTags,
+          limit: effectiveLimit,
+          cursor: effectiveCursor,
+        });
+        if (effectiveCursor === undefined) {
+          setStrands(result.strands);
+        } else {
+          setStrands((prev) => [...prev, ...result.strands]);
+        }
+        setCursor(result.cursor);
+        setTotal(result.total);
+        setHasMore(
+          result.cursor !== null && result.strands.length === effectiveLimit,
+        );
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch strands",
+        );
+        console.error("Failed to fetch strands:", err);
+      } finally {
+        setIsLoading(false);
+        setIsFetching(false);
+      }
+    },
+    [query, tags, limit],
+  );
 
   const fetchMore = useCallback(async () => {
     if (!hasMore || isFetching || isLoading) return;
     await fetchStrands({ query, tags, limit, cursor: cursor ?? undefined });
-  }, [hasMore, isFetching, isLoading, fetchStrands, query, tags, limit, cursor]);
+  }, [
+    hasMore,
+    isFetching,
+    isLoading,
+    fetchStrands,
+    query,
+    tags,
+    limit,
+    cursor,
+  ]);
 
-  const createStrand = useCallback(async (input: CreateStrandInput): Promise<string> => {
-    setIsCreating(true);
-    setError(null);
-    try {
-      const result = await apiCreateStrand(input);
-      // Optionally refetch strands to include the new one
-      // For now, just return the ID
-      return result.strand_id;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create strand');
-      console.error('Failed to create strand:', err);
-      throw err;
-    } finally {
-      setIsCreating(false);
-    }
-  }, []);
+  const createStrand = useCallback(
+    async (input: CreateStrandInput): Promise<string> => {
+      setIsCreating(true);
+      setError(null);
+      try {
+        const result = await apiCreateStrand(input);
+        // Optionally refetch strands to include the new one
+        // For now, just return the ID
+        return result.strand_id;
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Failed to create strand",
+        );
+        console.error("Failed to create strand:", err);
+        throw err;
+      } finally {
+        setIsCreating(false);
+      }
+    },
+    [],
+  );
 
   const getStrand = useCallback(async (id: string): Promise<Strand | null> => {
     setIsLoading(true);
@@ -120,8 +140,8 @@ export function useStrands(options: UseStrandsOptions = {}): UseStrandsReturn {
       setStrand(strand);
       return strand;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch strand');
-      console.error('Failed to fetch strand:', err);
+      setError(err instanceof Error ? err.message : "Failed to fetch strand");
+      console.error("Failed to fetch strand:", err);
       return null;
     } finally {
       setIsLoading(false);
@@ -179,7 +199,7 @@ export function useStrand(id: string | null) {
       const result = await apiGetStrand(strandId);
       setStrand(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch strand');
+      setError(err instanceof Error ? err.message : "Failed to fetch strand");
     } finally {
       setIsLoading(false);
     }

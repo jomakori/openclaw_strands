@@ -1,7 +1,7 @@
-import { motion } from 'framer-motion';
-import { Strand } from '../../types';
-import { useUIStore } from '../../stores';
-import { MessageSquare, Link, Image, File, Calendar, User } from 'lucide-react';
+import { motion } from "framer-motion";
+import { Strand } from "../../types";
+import { useUIStore } from "../../stores";
+import { MessageSquare, Link, Image, File, Calendar, User } from "lucide-react";
 
 interface StrandCardProps {
   strand: Strand;
@@ -15,13 +15,13 @@ const contentTypeIcons = {
   file: File,
 };
 
-const sourceLabels: Record<Strand['source'], string> = {
-  manual: 'Manual',
-  whatsapp: 'WhatsApp',
-  telegram: 'Telegram',
-  slack: 'Slack',
-  import: 'Import',
-  api: 'API',
+const sourceLabels: Record<Strand["source"], string> = {
+  manual: "Manual",
+  whatsapp: "WhatsApp",
+  telegram: "Telegram",
+  slack: "Slack",
+  import: "Import",
+  api: "API",
 };
 
 export default function StrandCard({ strand, onClick }: StrandCardProps) {
@@ -50,15 +50,16 @@ export default function StrandCard({ strand, onClick }: StrandCardProps) {
     const now = new Date();
     const diffMs = now.getTime() - date.getTime();
     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
+    if (diffDays === 0) return "Today";
+    if (diffDays === 1) return "Yesterday";
     if (diffDays < 7) return `${diffDays}d ago`;
     if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   };
 
   return (
     <motion.div
+      data-testid="strand-card"
       className="group bg-surface border border-border rounded-xl p-4 hover:border-primary/30 hover:shadow-lg transition-all cursor-pointer"
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.98 }}

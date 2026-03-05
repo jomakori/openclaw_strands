@@ -1,17 +1,17 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, useSpring, useTransform } from 'framer-motion';
-import { useGesture } from '@use-gesture/react';
-import { useStrandsStore, useUIStore } from '../../stores';
-import StrandCard from '../StrandCard/StrandCard';
-import { Search } from 'lucide-react';
+import { useState, useEffect, useRef, useCallback } from "react";
+import { motion, useSpring, useTransform } from "framer-motion";
+import { useGesture } from "@use-gesture/react";
+import { useStrandsStore, useUIStore } from "../../stores";
+import StrandCard from "../StrandCard/StrandCard";
+import { Search } from "lucide-react";
 
 const TRAY_HEIGHT = 400; // px
 const PEEK_HEIGHT = 60; // px
 const DRAG_THRESHOLD = 50;
 
 export default function SearchTray() {
-  const [query, setQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const trayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -43,10 +43,15 @@ export default function SearchTray() {
   // Drag gesture
   const bindGestures = useGesture(
     {
-      onDrag: ({ movement: [, my], last, velocity: [, vy], direction: [, dy] }) => {
+      onDrag: ({
+        movement: [, my],
+        last,
+        velocity: [, vy],
+        direction: [, dy],
+      }) => {
         const newHeight = Math.max(
           PEEK_HEIGHT,
-          Math.min(TRAY_HEIGHT, (isOpen ? TRAY_HEIGHT : PEEK_HEIGHT) - my)
+          Math.min(TRAY_HEIGHT, (isOpen ? TRAY_HEIGHT : PEEK_HEIGHT) - my),
         );
         springHeight.set(newHeight);
 
@@ -76,12 +81,12 @@ export default function SearchTray() {
     },
     {
       drag: {
-        axis: 'y',
+        axis: "y",
         from: () => [0, 0],
         bounds: { top: -TRAY_HEIGHT + PEEK_HEIGHT, bottom: 0 },
         rubberband: true,
       },
-    }
+    },
   );
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -154,7 +159,7 @@ export default function SearchTray() {
               <button
                 type="button"
                 className="absolute right-4 top-3.5 text-text-tertiary hover:text-text-primary"
-                onClick={() => setQuery('')}
+                onClick={() => setQuery("")}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -176,7 +181,10 @@ export default function SearchTray() {
         </div>
 
         {/* Results */}
-        <div className="overflow-y-auto px-6 pb-6" style={{ maxHeight: TRAY_HEIGHT - 150 }}>
+        <div
+          className="overflow-y-auto px-6 pb-6"
+          style={{ maxHeight: TRAY_HEIGHT - 150 }}
+        >
           {isLoading ? (
             <div className="flex justify-center py-8">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
@@ -184,7 +192,8 @@ export default function SearchTray() {
           ) : displayedStrands.length > 0 ? (
             <div className="space-y-4">
               <h4 className="font-medium text-text-secondary">
-                {displayedStrands.length} result{displayedStrands.length !== 1 ? 's' : ''}
+                {displayedStrands.length} result
+                {displayedStrands.length !== 1 ? "s" : ""}
               </h4>
               {displayedStrands.map((strand) => (
                 <StrandCard key={strand.id} strand={strand} />
@@ -193,12 +202,16 @@ export default function SearchTray() {
           ) : debouncedQuery ? (
             <div className="text-center py-8 text-text-tertiary">
               <p>No strands found for "{debouncedQuery}".</p>
-              <p className="text-sm mt-2">Try different keywords or add a new strand.</p>
+              <p className="text-sm mt-2">
+                Try different keywords or add a new strand.
+              </p>
             </div>
           ) : (
             <div className="text-center py-8 text-text-tertiary">
               <p>Search across all your strands.</p>
-              <p className="text-sm mt-2">Type keywords, tags, or content snippets.</p>
+              <p className="text-sm mt-2">
+                Type keywords, tags, or content snippets.
+              </p>
             </div>
           )}
         </div>

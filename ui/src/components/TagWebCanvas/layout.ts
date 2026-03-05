@@ -1,4 +1,4 @@
-import { TagStat } from '../../types';
+import { TagStat } from "../../types";
 
 export interface TagNode {
   tag: string;
@@ -23,10 +23,7 @@ export interface LayoutOptions {
  * Compute tag positions using spiral placement with collision avoidance.
  * Tags are sized logarithmically based on count.
  */
-export function layoutTags(
-  tags: TagStat[],
-  options: LayoutOptions
-): TagNode[] {
+export function layoutTags(tags: TagStat[], options: LayoutOptions): TagNode[] {
   const {
     width,
     height,
@@ -47,7 +44,13 @@ export function layoutTags(
 
   for (const tag of sorted) {
     // Compute radius based on logarithmic scale
-    const radius = computeRadius(tag.count, minCount, maxCount, minRadius, maxRadius);
+    const radius = computeRadius(
+      tag.count,
+      minCount,
+      maxCount,
+      minRadius,
+      maxRadius,
+    );
     const fontSize = Math.max(10, Math.min(radius / 2, 16));
 
     // Find position using spiral search
@@ -58,7 +61,7 @@ export function layoutTags(
       padding,
       spiralStep,
       maxIterations,
-      placedBounds
+      placedBounds,
     );
 
     // If no position found, fallback to random position (should rarely happen)
@@ -93,7 +96,7 @@ function computeRadius(
   minCount: number,
   maxCount: number,
   minRadius: number,
-  maxRadius: number
+  maxRadius: number,
 ): number {
   if (maxCount === minCount) return (minRadius + maxRadius) / 2;
   const logCount = Math.log(count);
@@ -113,7 +116,7 @@ function findPosition(
   padding: number,
   spiralStep: number,
   maxIterations: number,
-  placedBounds: { x: number; y: number; radius: number }[]
+  placedBounds: { x: number; y: number; radius: number }[],
 ): { x: number; y: number } | null {
   const centerX = width / 2;
   const centerY = height / 2;
@@ -159,8 +162,12 @@ function findPosition(
  * Utility to detect collisions between two circles.
  */
 export function circlesCollide(
-  x1: number, y1: number, r1: number,
-  x2: number, y2: number, r2: number
+  x1: number,
+  y1: number,
+  r1: number,
+  x2: number,
+  y2: number,
+  r2: number,
 ): boolean {
   const dx = x1 - x2;
   const dy = y1 - y2;

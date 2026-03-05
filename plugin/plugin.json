@@ -20,12 +20,7 @@
     "port": 8765,
     "static_dir": "../ui/dist"
   },
-  "permissions": [
-    "memory:read",
-    "memory:write",
-    "ai:enrich",
-    "chat:read"
-  ],
+  "permissions": ["memory:read", "memory:write", "ai:enrich", "chat:read"],
   "config_schema": {
     "api_host": {
       "type": "string",

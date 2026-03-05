@@ -125,11 +125,11 @@ pnpm preview
 
 ### Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `VITE_API_BASE_URL` | Backend API base URL | `http://localhost:8765/api` |
-| `VITE_PORT` | Development server port | `8765` |
-| `VITE_ENABLE_ANALYTICS` | Enable analytics | `false` |
+| Variable                | Description             | Default                     |
+| ----------------------- | ----------------------- | --------------------------- |
+| `VITE_API_BASE_URL`     | Backend API base URL    | `http://localhost:8765/api` |
+| `VITE_PORT`             | Development server port | `8765`                      |
+| `VITE_ENABLE_ANALYTICS` | Enable analytics        | `false`                     |
 
 ### Tailwind CSS
 
@@ -138,6 +138,7 @@ The project uses Tailwind CSS with a custom theme defined in `tailwind.config.js
 ### Vite Configuration
 
 The build is configured in `vite.config.ts` with:
+
 - React plugin
 - Path aliases (`@/`, `@components/`, etc.)
 - Dev server proxy for API
@@ -179,8 +180,8 @@ Components follow a consistent design pattern:
 ### Component Structure
 
 ```tsx
-import React from 'react';
-import { cn } from '@utils/classnames';
+import React from "react";
+import { cn } from "@utils/classnames";
 
 interface ComponentProps {
   /** Description of prop */
@@ -188,15 +189,8 @@ interface ComponentProps {
   className?: string;
 }
 
-export const Component: React.FC<ComponentProps> = ({
-  prop,
-  className,
-}) => {
-  return (
-    <div className={cn('base-styles', className)}>
-      {prop}
-    </div>
-  );
+export const Component: React.FC<ComponentProps> = ({ prop, className }) => {
+  return <div className={cn("base-styles", className)}>{prop}</div>;
 };
 ```
 
@@ -214,10 +208,10 @@ The UI communicates with the Strands backend via REST API. The API client is con
 ### Example API Call
 
 ```ts
-import { strandsApi } from '@lib/api';
+import { strandsApi } from "@lib/api";
 
 // Fetch strands
-const strands = await strandsApi.get<Strand[]>('/');
+const strands = await strandsApi.get<Strand[]>("/");
 ```
 
 ### Error Handling

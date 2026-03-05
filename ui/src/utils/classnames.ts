@@ -1,5 +1,5 @@
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 /**
  * Utility for conditionally joining CSS class names with Tailwind CSS merge support.
@@ -39,10 +39,9 @@ export const classNames = cn;
  *
  *   button({ variant: 'primary', size: 'sm' }) // => 'btn btn-primary btn-sm'
  */
-export function classNameGenerator<T extends Record<string, Record<string, string>>>(
-  base: string,
-  variantMap: T
-) {
+export function classNameGenerator<
+  T extends Record<string, Record<string, string>>,
+>(base: string, variantMap: T) {
   return (variants: { [K in keyof T]?: keyof T[K] } = {}): string => {
     const classes = [base];
     Object.entries(variants).forEach(([key, value]) => {

@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { strandsStore } from './strandsStore';
-import { tagsStore } from './tagsStore';
-import { uiStore } from './uiStore';
+import { create } from "zustand";
+import { strandsStore } from "./strandsStore";
+import { tagsStore } from "./tagsStore";
+import { uiStore } from "./uiStore";
 
 // Re-export individual stores
 export { strandsStore, tagsStore, uiStore };

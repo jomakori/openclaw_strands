@@ -1,13 +1,13 @@
-const API_BASE = 'http://localhost:8765/api';
+const API_BASE = "http://localhost:8765/api";
 
 export async function apiRequest<T>(
   endpoint: string,
-  options?: RequestInit
+  options?: RequestInit,
 ): Promise<T> {
   const response = await fetch(`${API_BASE}${endpoint}`, {
     ...options,
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...options?.headers,
     },
   });
@@ -27,17 +27,20 @@ export async function apiRequest<T>(
 }
 
 // Helper for GET requests
-export async function apiGet<T>(endpoint: string, params?: Record<string, string | number | boolean>): Promise<T> {
+export async function apiGet<T>(
+  endpoint: string,
+  params?: Record<string, string | number | boolean>,
+): Promise<T> {
   const queryString = params
-    ? '?' + new URLSearchParams(params as Record<string, string>).toString()
-    : '';
-  return apiRequest<T>(`${endpoint}${queryString}`, { method: 'GET' });
+    ? "?" + new URLSearchParams(params as Record<string, string>).toString()
+    : "";
+  return apiRequest<T>(`${endpoint}${queryString}`, { method: "GET" });
 }
 
 // Helper for POST requests
 export async function apiPost<T>(endpoint: string, data: unknown): Promise<T> {
   return apiRequest<T>(endpoint, {
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify(data),
   });
 }
@@ -45,12 +48,12 @@ export async function apiPost<T>(endpoint: string, data: unknown): Promise<T> {
 // Helper for PATCH requests
 export async function apiPatch<T>(endpoint: string, data: unknown): Promise<T> {
   return apiRequest<T>(endpoint, {
-    method: 'PATCH',
+    method: "PATCH",
     body: JSON.stringify(data),
   });
 }
 
 // Helper for DELETE requests
 export async function apiDelete<T>(endpoint: string): Promise<T> {
-  return apiRequest<T>(endpoint, { method: 'DELETE' });
+  return apiRequest<T>(endpoint, { method: "DELETE" });
 }

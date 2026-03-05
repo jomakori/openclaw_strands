@@ -1,8 +1,15 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { X, Calendar, Tag, ExternalLink, ChevronLeft, BookOpen } from 'lucide-react';
-import { cn } from '@utils/classnames';
-import { Strand } from '../../types';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  X,
+  Calendar,
+  Tag,
+  ExternalLink,
+  ChevronLeft,
+  BookOpen,
+} from "lucide-react";
+import { cn } from "@utils/classnames";
+import { Strand } from "../../types";
 
 interface StrandDetailProps {
   strand: Strand;
@@ -23,7 +30,7 @@ interface StrandDetailProps {
    * Animation variant
    * @default 'slide'
    */
-  animation?: 'none' | 'fade' | 'slide' | 'scale';
+  animation?: "none" | "fade" | "slide" | "scale";
 }
 
 /**
@@ -36,7 +43,7 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
   className,
   showClose = true,
   showBack = false,
-  animation = 'slide',
+  animation = "slide",
 }) => {
   const handleClose = () => {
     if (onClose) onClose();
@@ -54,9 +61,9 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
       exit: { opacity: 0 },
     },
     slide: {
-      initial: { x: '100%' },
+      initial: { x: "100%" },
       animate: { x: 0 },
-      exit: { x: '100%' },
+      exit: { x: "100%" },
     },
     scale: {
       initial: { scale: 0.9, opacity: 0 },
@@ -67,30 +74,31 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-US', {
-      dateStyle: 'medium',
-      timeStyle: 'short',
+    return new Intl.DateTimeFormat("en-US", {
+      dateStyle: "medium",
+      timeStyle: "short",
     }).format(date);
   };
 
-  const MotionComponent = animation === 'none' ? 'div' : motion.div;
+  const MotionComponent = animation === "none" ? "div" : motion.div;
 
   // Derive title from metadata or use first line of raw_content
-  const title = strand.metadata?.title || strand.raw_content.split('\n')[0].slice(0, 80);
+  const title =
+    strand.metadata?.title || strand.raw_content.split("\n")[0].slice(0, 80);
   const externalUrl = strand.metadata?.url;
 
   return (
     <MotionComponent
       className={cn(
-        'fixed inset-0 z-50 bg-surface overflow-y-auto',
-        'md:absolute md:inset-auto md:top-0 md:right-0 md:w-2/3 md:h-full md:border-l border-border',
-        className
+        "fixed inset-0 z-50 bg-surface overflow-y-auto",
+        "md:absolute md:inset-auto md:top-0 md:right-0 md:w-2/3 md:h-full md:border-l border-border",
+        className,
       )}
       initial="initial"
       animate="animate"
       exit="exit"
       variants={animationVariants[animation]}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
     >
       {/* Header */}
       <div className="sticky top-0 z-10 bg-surface/90 backdrop-blur-sm border-b border-border p-4 md:p-6">
@@ -141,14 +149,20 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
         {/* Summary */}
         {strand.summary && (
           <section>
-            <h2 className="text-lg font-semibold text-textPrimary mb-2">Summary</h2>
-            <p className="text-textSecondary leading-relaxed">{strand.summary}</p>
+            <h2 className="text-lg font-semibold text-textPrimary mb-2">
+              Summary
+            </h2>
+            <p className="text-textSecondary leading-relaxed">
+              {strand.summary}
+            </p>
           </section>
         )}
 
         {/* Full Content */}
         <section>
-          <h2 className="text-lg font-semibold text-textPrimary mb-2">Content</h2>
+          <h2 className="text-lg font-semibold text-textPrimary mb-2">
+            Content
+          </h2>
           <div className="prose prose-invert max-w-none">
             <pre className="whitespace-pre-wrap font-sans text-textSecondary leading-relaxed">
               {strand.raw_content}
@@ -162,7 +176,9 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
             <div className="flex items-center gap-2 mb-3">
               <Tag className="w-4 h-4 text-textTertiary" />
               <h2 className="text-lg font-semibold text-textPrimary">Tags</h2>
-              <span className="text-sm text-textTertiary">({strand.tags.length})</span>
+              <span className="text-sm text-textTertiary">
+                ({strand.tags.length})
+              </span>
             </div>
             <div className="flex flex-wrap gap-2">
               {strand.tags.map((tag, index) => (
@@ -179,14 +195,18 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
 
         {/* Metadata */}
         <section className="pt-6 border-t border-border">
-          <h2 className="text-lg font-semibold text-textPrimary mb-4">Details</h2>
+          <h2 className="text-lg font-semibold text-textPrimary mb-4">
+            Details
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-textTertiary" />
                 <div>
                   <div className="text-sm text-textTertiary">Created</div>
-                  <div className="text-textSecondary">{formatDate(strand.created_at)}</div>
+                  <div className="text-textSecondary">
+                    {formatDate(strand.created_at)}
+                  </div>
                 </div>
               </div>
               {strand.enriched_at && (
@@ -194,7 +214,9 @@ export const StrandDetail: React.FC<StrandDetailProps> = ({
                   <Calendar className="w-4 h-4 text-textTertiary" />
                   <div>
                     <div className="text-sm text-textTertiary">Enriched</div>
-                    <div className="text-textSecondary">{formatDate(strand.enriched_at)}</div>
+                    <div className="text-textSecondary">
+                      {formatDate(strand.enriched_at)}
+                    </div>
                   </div>
                 </div>
               )}
@@ -258,20 +280,25 @@ export const StrandDetailCard: React.FC<{
   className?: string;
   onClick?: () => void;
 }> = ({ strand, className, onClick }) => {
-  const title = strand.metadata?.title || strand.raw_content.split('\n')[0].slice(0, 80);
+  const title =
+    strand.metadata?.title || strand.raw_content.split("\n")[0].slice(0, 80);
   return (
     <div
       className={cn(
-        'bg-surface border border-border rounded-xl p-4 hover:border-borderLight transition-colors cursor-pointer',
-        className
+        "bg-surface border border-border rounded-xl p-4 hover:border-borderLight transition-colors cursor-pointer",
+        className,
       )}
       onClick={onClick}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h3 className="font-semibold text-textPrimary line-clamp-1">{title}</h3>
+          <h3 className="font-semibold text-textPrimary line-clamp-1">
+            {title}
+          </h3>
           {strand.summary && (
-            <p className="text-sm text-textSecondary mt-1 line-clamp-2">{strand.summary}</p>
+            <p className="text-sm text-textSecondary mt-1 line-clamp-2">
+              {strand.summary}
+            </p>
           )}
         </div>
         <div className="text-xs text-textTertiary ml-2">

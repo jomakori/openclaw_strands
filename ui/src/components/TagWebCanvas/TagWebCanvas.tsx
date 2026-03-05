@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, useSpring } from 'framer-motion';
-import { useGesture } from '@use-gesture/react';
-import { useTagsStore, useUIStore } from '../../stores';
-import { layoutTags, TagNode } from './layout';
+import { useEffect, useRef, useState, useCallback } from "react";
+import { motion, useSpring } from "framer-motion";
+import { useGesture } from "@use-gesture/react";
+import { useTagsStore, useUIStore } from "../../stores";
+import { layoutTags, TagNode } from "./layout";
 
 const CANVAS_WIDTH = 2000;
 const CANVAS_HEIGHT = 2000;
@@ -26,14 +26,24 @@ export default function TagWebCanvas() {
   // Smooth spring for transform
   const springX = useSpring(transform.x, { stiffness: 300, damping: 30 });
   const springY = useSpring(transform.y, { stiffness: 300, damping: 30 });
-  const springScale = useSpring(transform.scale, { stiffness: 300, damping: 30 });
+  const springScale = useSpring(transform.scale, {
+    stiffness: 300,
+    damping: 30,
+  });
 
   // Update springs when transform changes
   useEffect(() => {
     springX.set(transform.x);
     springY.set(transform.y);
     springScale.set(transform.scale);
-  }, [transform.x, transform.y, transform.scale, springX, springY, springScale]);
+  }, [
+    transform.x,
+    transform.y,
+    transform.scale,
+    springX,
+    springY,
+    springScale,
+  ]);
 
   // Compute layout when tags or dimensions change
   useEffect(() => {
@@ -63,8 +73,8 @@ export default function TagWebCanvas() {
       }
     };
     updateDimensions();
-    window.addEventListener('resize', updateDimensions);
-    return () => window.removeEventListener('resize', updateDimensions);
+    window.addEventListener("resize", updateDimensions);
+    return () => window.removeEventListener("resize", updateDimensions);
   }, []);
 
   // Fetch tags on mount
@@ -85,9 +95,8 @@ export default function TagWebCanvas() {
       onWheel: ({ delta: [, dy], event }) => {
         event.preventDefault();
         const factor = 1.1;
-        const newScale = dy > 0
-          ? transform.scale / factor
-          : transform.scale * factor;
+        const newScale =
+          dy > 0 ? transform.scale / factor : transform.scale * factor;
         const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newScale));
         setTransform((t) => ({ ...t, scale: clamped }));
       },
@@ -102,13 +111,16 @@ export default function TagWebCanvas() {
       wheel: {
         eventOptions: { passive: false },
       },
-    }
+    },
   );
 
-  const handleTagClick = useCallback((tag: string) => {
-    selectTag(tag);
-    openBottomSheet(tag);
-  }, [selectTag, openBottomSheet]);
+  const handleTagClick = useCallback(
+    (tag: string) => {
+      selectTag(tag);
+      openBottomSheet(tag);
+    },
+    [selectTag, openBottomSheet],
+  );
 
   // Transform for canvas
   const canvasStyle = {
@@ -149,16 +161,16 @@ export default function TagWebCanvas() {
               top: node.y - node.radius,
               width: node.radius * 2,
               height: node.radius * 2,
-              backgroundColor: 'var(--tag-bg)',
-              color: 'var(--tag-text)',
+              backgroundColor: "var(--tag-bg)",
+              color: "var(--tag-text)",
               fontSize: node.fontSize,
               fontWeight: 500,
-              boxShadow: 'var(--shadow-md)',
+              boxShadow: "var(--shadow-md)",
             }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => handleTagClick(node.tag)}
-            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
           >
             <span className="px-2 truncate">{node.tag}</span>
             <div className="absolute -bottom-1 text-xs opacity-70">
@@ -178,13 +190,23 @@ export default function TagWebCanvas() {
         </button>
         <button
           className="p-2 rounded-lg bg-surface border border-border shadow-sm"
-          onClick={() => setTransform((t) => ({ ...t, scale: Math.min(MAX_ZOOM, t.scale * 1.2) }))}
+          onClick={() =>
+            setTransform((t) => ({
+              ...t,
+              scale: Math.min(MAX_ZOOM, t.scale * 1.2),
+            }))
+          }
         >
           Zoom In
         </button>
         <button
           className="p-2 rounded-lg bg-surface border border-border shadow-sm"
-          onClick={() => setTransform((t) => ({ ...t, scale: Math.max(MIN_ZOOM, t.scale / 1.2) }))}
+          onClick={() =>
+            setTransform((t) => ({
+              ...t,
+              scale: Math.max(MIN_ZOOM, t.scale / 1.2),
+            }))
+          }
         >
           Zoom Out
         </button>

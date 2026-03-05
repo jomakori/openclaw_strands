@@ -1,6 +1,6 @@
-import React, { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { cn } from '@utils/classnames';
+import React, { ReactNode } from "react";
+import { motion } from "framer-motion";
+import { cn } from "@utils/classnames";
 
 interface LayoutProps {
   children: ReactNode;
@@ -29,7 +29,7 @@ interface LayoutProps {
    * Animation variant
    * @default 'fade'
    */
-  animation?: 'none' | 'fade' | 'slide' | 'scale';
+  animation?: "none" | "fade" | "slide" | "scale";
 }
 
 /**
@@ -43,7 +43,7 @@ export const Layout: React.FC<LayoutProps> = ({
   container = true,
   background = true,
   padding = true,
-  animation = 'fade',
+  animation = "fade",
 }) => {
   const animationVariants = {
     none: {},
@@ -65,34 +65,29 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   const layoutClasses = cn(
-    'min-h-screen w-full',
-    safeArea && 'safe-area',
-    background && 'bg-background',
-    padding && 'p-4 md:p-6',
-    className
+    "min-h-screen w-full",
+    safeArea && "safe-area",
+    background && "bg-background",
+    padding && "p-4 md:p-6",
+    className,
   );
 
-  const contentClasses = cn(
-    'w-full h-full',
-    container && 'max-w-7xl mx-auto'
-  );
+  const contentClasses = cn("w-full h-full", container && "max-w-7xl mx-auto");
 
-  const MotionComponent = animation === 'none' ? 'div' : motion.div;
+  const MotionComponent = animation === "none" ? "div" : motion.div;
 
   return (
     <MotionComponent
       className={layoutClasses}
-      {...(animation !== 'none' && {
-        initial: 'initial',
-        animate: 'animate',
-        exit: 'exit',
+      {...(animation !== "none" && {
+        initial: "initial",
+        animate: "animate",
+        exit: "exit",
         variants: animationVariants[animation],
-        transition: { duration: 0.3, ease: 'easeOut' },
+        transition: { duration: 0.3, ease: "easeOut" },
       })}
     >
-      <div className={contentClasses}>
-        {children}
-      </div>
+      <div className={contentClasses}>{children}</div>
     </MotionComponent>
   );
 };
@@ -108,14 +103,12 @@ export const LayoutHeader: React.FC<{
   return (
     <header
       className={cn(
-        'w-full py-4 border-b border-border',
-        sticky && 'sticky top-0 z-30 bg-surface/80 backdrop-blur-sm',
-        className
+        "w-full py-4 border-b border-border",
+        sticky && "sticky top-0 z-30 bg-surface/80 backdrop-blur-sm",
+        className,
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        {children}
-      </div>
+      <div className="max-w-7xl mx-auto px-4 md:px-6">{children}</div>
     </header>
   );
 };
@@ -129,14 +122,9 @@ export const LayoutFooter: React.FC<{
 }> = ({ children, className }) => {
   return (
     <footer
-      className={cn(
-        'w-full py-6 border-t border-border mt-auto',
-        className
-      )}
+      className={cn("w-full py-6 border-t border-border mt-auto", className)}
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        {children}
-      </div>
+      <div className="max-w-7xl mx-auto px-4 md:px-6">{children}</div>
     </footer>
   );
 };
@@ -147,23 +135,23 @@ export const LayoutFooter: React.FC<{
 export const LayoutSidebar: React.FC<{
   children: ReactNode;
   className?: string;
-  position?: 'left' | 'right';
-  width?: 'sm' | 'md' | 'lg' | 'auto';
-}> = ({ children, className, position = 'left', width = 'md' }) => {
+  position?: "left" | "right";
+  width?: "sm" | "md" | "lg" | "auto";
+}> = ({ children, className, position = "left", width = "md" }) => {
   const widthClasses = {
-    sm: 'w-64',
-    md: 'w-80',
-    lg: 'w-96',
-    auto: 'w-auto',
+    sm: "w-64",
+    md: "w-80",
+    lg: "w-96",
+    auto: "w-auto",
   };
 
   return (
     <aside
       className={cn(
-        'h-full border-border',
-        position === 'left' ? 'border-r' : 'border-l',
+        "h-full border-border",
+        position === "left" ? "border-r" : "border-l",
         widthClasses[width],
-        className
+        className,
       )}
     >
       {children}
@@ -180,13 +168,7 @@ export const LayoutContent: React.FC<{
   scrollable?: boolean;
 }> = ({ children, className, scrollable = true }) => {
   return (
-    <main
-      className={cn(
-        'flex-1',
-        scrollable && 'overflow-y-auto',
-        className
-      )}
-    >
+    <main className={cn("flex-1", scrollable && "overflow-y-auto", className)}>
       {children}
     </main>
   );
@@ -199,33 +181,26 @@ export const LayoutGrid: React.FC<{
   children: ReactNode;
   className?: string;
   cols?: 1 | 2 | 3 | 4 | 5 | 6;
-  gap?: 'none' | 'sm' | 'md' | 'lg';
-}> = ({ children, className, cols = 1, gap = 'md' }) => {
+  gap?: "none" | "sm" | "md" | "lg";
+}> = ({ children, className, cols = 1, gap = "md" }) => {
   const gridCols = {
-    1: 'grid-cols-1',
-    2: 'grid-cols-1 md:grid-cols-2',
-    3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
-    4: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4',
-    5: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5',
-    6: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6',
+    1: "grid-cols-1",
+    2: "grid-cols-1 md:grid-cols-2",
+    3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+    4: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
+    5: "grid-cols-1 md:grid-cols-2 lg:grid-cols-5",
+    6: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
   };
 
   const gridGap = {
-    none: 'gap-0',
-    sm: 'gap-2',
-    md: 'gap-4',
-    lg: 'gap-6',
+    none: "gap-0",
+    sm: "gap-2",
+    md: "gap-4",
+    lg: "gap-6",
   };
 
   return (
-    <div
-      className={cn(
-        'grid',
-        gridCols[cols],
-        gridGap[gap],
-        className
-      )}
-    >
+    <div className={cn("grid", gridCols[cols], gridGap[gap], className)}>
       {children}
     </div>
   );

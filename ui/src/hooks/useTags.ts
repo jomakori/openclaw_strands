@@ -1,11 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
-import { getTagStats } from '../api/tags';
-import { TagStat } from '../types';
+import { useEffect, useState, useCallback } from "react";
+import { getTagStats } from "../api/tags";
+import { TagStat } from "../types";
 
 export interface UseTagsOptions {
   autoFetch?: boolean;
-  sortBy?: 'count' | 'name' | 'last_used';
-  order?: 'asc' | 'desc';
+  sortBy?: "count" | "name" | "last_used";
+  order?: "asc" | "desc";
   limit?: number;
 }
 
@@ -34,12 +34,7 @@ export interface UseTagsReturn {
  * A hook for fetching and managing tag statistics.
  */
 export function useTags(options: UseTagsOptions = {}): UseTagsReturn {
-  const {
-    autoFetch = true,
-    sortBy = 'count',
-    order = 'desc',
-    limit,
-  } = options;
+  const { autoFetch = true, sortBy = "count", order = "desc", limit } = options;
 
   const [tags, setTags] = useState<TagStat[]>([]);
   const [tag, setTag] = useState<TagStat | null>(null);
@@ -49,29 +44,35 @@ export function useTags(options: UseTagsOptions = {}): UseTagsReturn {
   const [totalTags, setTotalTags] = useState(0);
   const [totalUsage, setTotalUsage] = useState(0);
 
-  const fetchTags = useCallback(async (fetchOptions?: { force?: boolean }) => {
-    if (tags.length > 0 && !fetchOptions?.force) {
-      // Already have tags, skip unless forced
-      return;
-    }
-    setIsLoading(true);
-    setError(null);
-    try {
-      const result = await getTagStats();
-      setTags(result.tags);
-      setTotalTags(result.total_tags);
-      setTotalUsage(result.tags.reduce((sum, t) => sum + t.count, 0));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch tags');
-      console.error('Failed to fetch tags:', err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [tags.length]);
+  const fetchTags = useCallback(
+    async (fetchOptions?: { force?: boolean }) => {
+      if (tags.length > 0 && !fetchOptions?.force) {
+        // Already have tags, skip unless forced
+        return;
+      }
+      setIsLoading(true);
+      setError(null);
+      try {
+        const result = await getTagStats();
+        setTags(result.tags);
+        setTotalTags(result.total_tags);
+        setTotalUsage(result.tags.reduce((sum, t) => sum + t.count, 0));
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to fetch tags");
+        console.error("Failed to fetch tags:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [tags.length],
+  );
 
-  const getTag = useCallback((tagName: string): TagStat | undefined => {
-    return tags.find((t) => t.tag === tagName);
-  }, [tags]);
+  const getTag = useCallback(
+    (tagName: string): TagStat | undefined => {
+      return tags.find((t) => t.tag === tagName);
+    },
+    [tags],
+  );
 
   const clearError = useCallback(() => setError(null), []);
   const reset = useCallback(() => {
@@ -82,14 +83,20 @@ export function useTags(options: UseTagsOptions = {}): UseTagsReturn {
     setError(null);
   }, []);
 
-  const searchTags = useCallback((query: string): TagStat[] => {
-    const lowerQuery = query.toLowerCase();
-    return tags.filter((t) => t.tag.toLowerCase().includes(lowerQuery));
-  }, [tags]);
+  const searchTags = useCallback(
+    (query: string): TagStat[] => {
+      const lowerQuery = query.toLowerCase();
+      return tags.filter((t) => t.tag.toLowerCase().includes(lowerQuery));
+    },
+    [tags],
+  );
 
-  const filterByCount = useCallback((minCount: number): TagStat[] => {
-    return tags.filter((t) => t.count >= minCount);
-  }, [tags]);
+  const filterByCount = useCallback(
+    (minCount: number): TagStat[] => {
+      return tags.filter((t) => t.count >= minCount);
+    },
+    [tags],
+  );
 
   // Sort tags based on options
   const sortedTags = useCallback(() => {
@@ -97,18 +104,20 @@ export function useTags(options: UseTagsOptions = {}): UseTagsReturn {
     sorted.sort((a, b) => {
       let aVal: string | number | null = a.tag;
       let bVal: string | number | null = b.tag;
-      if (sortBy === 'count') {
+      if (sortBy === "count") {
         aVal = a.count;
         bVal = b.count;
-      } else if (sortBy === 'last_used') {
+      } else if (sortBy === "last_used") {
         aVal = a.last_used_at ? new Date(a.last_used_at).getTime() : 0;
         bVal = b.last_used_at ? new Date(b.last_used_at).getTime() : 0;
       }
-      if (typeof aVal === 'number' && typeof bVal === 'number') {
-        return order === 'asc' ? aVal - bVal : bVal - aVal;
+      if (typeof aVal === "number" && typeof bVal === "number") {
+        return order === "asc" ? aVal - bVal : bVal - aVal;
       }
-      if (typeof aVal === 'string' && typeof bVal === 'string') {
-        return order === 'asc' ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+      if (typeof aVal === "string" && typeof bVal === "string") {
+        return order === "asc"
+          ? aVal.localeCompare(bVal)
+          : bVal.localeCompare(aVal);
       }
       return 0;
     });
@@ -162,7 +171,7 @@ export function useTag(tagName: string | null) {
         setError(`Tag "${name}" not found`);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch tag');
+      setError(err instanceof Error ? err.message : "Failed to fetch tag");
     } finally {
       setIsLoading(false);
     }

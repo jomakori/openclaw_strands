@@ -10,7 +10,7 @@
 export function debounce<T extends (...args: any[]) => any>(
   func: T,
   wait: number,
-  immediate = false
+  immediate = false,
 ): {
   (...args: Parameters<T>): void;
   cancel: () => void;
@@ -58,7 +58,7 @@ export function debounce<T extends (...args: any[]) => any>(
  */
 export function debouncePromise<T extends (...args: any[]) => Promise<any>>(
   func: T,
-  wait: number
+  wait: number,
 ): (...args: Parameters<T>) => Promise<ReturnType<T>> {
   let timeout: ReturnType<typeof setTimeout> | null = null;
   let resolveQueue: Array<(value: ReturnType<T>) => void> = [];

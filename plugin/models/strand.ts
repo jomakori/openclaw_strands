@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 /**
  * @typedef {object} Strand
@@ -13,8 +13,8 @@ import { z } from 'zod';
  */
 export const StrandSchema = z.object({
   id: z.string().uuid(),
-  title: z.string().min(1, 'Title cannot be empty.'),
-  content: z.string().min(1, 'Content cannot be empty.'),
+  title: z.string().min(1, "Title cannot be empty."),
+  content: z.string().min(1, "Content cannot be empty."),
   tags: z.array(z.string()).default([]),
   created_at: z.string().datetime(),
   updated_at: z.string().datetime(),
@@ -25,8 +25,8 @@ export const StrandSchema = z.object({
 export type Strand = z.infer<typeof StrandSchema>;
 
 export const CreateStrandRequestSchema = z.object({
-  title: z.string().min(1, 'Title cannot be empty.'),
-  content: z.string().min(1, 'Content cannot be empty.'),
+  title: z.string().min(1, "Title cannot be empty."),
+  content: z.string().min(1, "Content cannot be empty."),
   tags: z.array(z.string()).default([]),
   external_url: z.string().url().nullable().default(null),
 });
@@ -34,8 +34,8 @@ export const CreateStrandRequestSchema = z.object({
 export type CreateStrandRequest = z.infer<typeof CreateStrandRequestSchema>;
 
 export const UpdateStrandRequestSchema = z.object({
-  title: z.string().min(1, 'Title cannot be empty.').optional(),
-  content: z.string().min(1, 'Content cannot be empty.').optional(),
+  title: z.string().min(1, "Title cannot be empty.").optional(),
+  content: z.string().min(1, "Content cannot be empty.").optional(),
   tags: z.array(z.string()).optional(),
   external_url: z.string().url().nullable().optional(),
 });

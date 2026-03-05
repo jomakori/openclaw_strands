@@ -1,4 +1,4 @@
-import { SpringOptions } from 'framer-motion';
+import { SpringOptions } from "framer-motion";
 
 /**
  * Spring physics presets for Framer Motion.
@@ -52,7 +52,7 @@ export type SpringPreset = keyof typeof springPresets;
  * Get spring configuration by preset name.
  * Falls back to 'smooth' if preset not found.
  */
-export function getSpring(preset: SpringPreset = 'smooth'): SpringOptions {
+export function getSpring(preset: SpringPreset = "smooth"): SpringOptions {
   return springPresets[preset] || springPresets.smooth;
 }
 
@@ -60,8 +60,8 @@ export function getSpring(preset: SpringPreset = 'smooth'): SpringOptions {
  * Create a custom spring configuration with optional overrides.
  */
 export function createSpring(
-  basePreset: SpringPreset = 'smooth',
-  overrides: Partial<SpringOptions> = {}
+  basePreset: SpringPreset = "smooth",
+  overrides: Partial<SpringOptions> = {},
 ): SpringOptions {
   return { ...getSpring(basePreset), ...overrides };
 }
@@ -71,17 +71,17 @@ export function createSpring(
  */
 export const componentSprings = {
   /** Bottom sheet drag‑and‑snap spring */
-  bottomSheet: createSpring('smooth', { stiffness: 350, damping: 35 }),
+  bottomSheet: createSpring("smooth", { stiffness: 350, damping: 35 }),
   /** Tag web canvas pan/zoom spring */
-  canvas: createSpring('smooth', { stiffness: 300, damping: 30 }),
+  canvas: createSpring("smooth", { stiffness: 300, damping: 30 }),
   /** Search tray pull‑to‑reveal spring */
-  searchTray: createSpring('snappy', { stiffness: 400, damping: 30 }),
+  searchTray: createSpring("snappy", { stiffness: 400, damping: 30 }),
   /** Modal entrance/exit spring */
-  modal: createSpring('bouncy', { stiffness: 450, damping: 25 }),
+  modal: createSpring("bouncy", { stiffness: 450, damping: 25 }),
   /** Button tap feedback spring */
-  button: createSpring('snappy', { stiffness: 600, damping: 30 }),
+  button: createSpring("snappy", { stiffness: 600, damping: 30 }),
   /** Strand card hover spring */
-  card: createSpring('gentle', { stiffness: 250, damping: 20 }),
+  card: createSpring("gentle", { stiffness: 250, damping: 20 }),
 };
 
 /**
@@ -89,11 +89,11 @@ export const componentSprings = {
  * Useful when you want to replace CSS transitions with springs.
  */
 export function toSpringTransition(
-  preset: SpringPreset = 'smooth',
-  overrides?: Partial<SpringOptions>
+  preset: SpringPreset = "smooth",
+  overrides?: Partial<SpringOptions>,
 ) {
   return {
-    type: 'spring' as const,
+    type: "spring" as const,
     ...getSpring(preset),
     ...overrides,
   };
@@ -107,7 +107,7 @@ export function simulateSpring(
   from: number,
   to: number,
   config: SpringOptions,
-  progress: number // 0 to 1
+  progress: number, // 0 to 1
 ): number {
   const { stiffness = 300, damping = 30, mass = 0.5 } = config;
   // Simplified spring simulation (not physically accurate)

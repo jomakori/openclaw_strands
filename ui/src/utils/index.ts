@@ -1,5 +1,5 @@
 // Classname utilities
-export { cn, classNames, classNameGenerator } from './classnames';
+export { cn, classNames, classNameGenerator } from "./classnames";
 
 // Collision detection utilities
 export {
@@ -14,10 +14,10 @@ export {
   resolveCircleCollision,
   SpatialGrid,
   detectCollisions,
-} from './collision';
+} from "./collision";
 
 // Debounce utilities
-export { debounce, debouncePromise } from './debounce';
+export { debounce, debouncePromise } from "./debounce";
 
 // Spring animation utilities
 export {
@@ -27,4 +27,4 @@ export {
   componentSprings,
   toSpringTransition,
   simulateSpring,
-} from './spring';
+} from "./spring";

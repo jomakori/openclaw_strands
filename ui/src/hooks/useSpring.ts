@@ -1,6 +1,12 @@
-import { useMemo } from 'react';
-import { SpringOptions } from 'framer-motion';
-import { SpringPreset, getSpring, createSpring, componentSprings, toSpringTransition } from '@utils/spring';
+import { useMemo } from "react";
+import { SpringOptions } from "framer-motion";
+import {
+  SpringPreset,
+  getSpring,
+  createSpring,
+  componentSprings,
+  toSpringTransition,
+} from "@utils/spring";
 
 /**
  * Hook for spring animations with preset configurations.
@@ -14,8 +20,8 @@ import { SpringPreset, getSpring, createSpring, componentSprings, toSpringTransi
  *   const springProps = useSpring('smooth', { stiffness: 400 });
  */
 export function useSpring(
-  preset: SpringPreset = 'smooth',
-  overrides?: Partial<SpringOptions>
+  preset: SpringPreset = "smooth",
+  overrides?: Partial<SpringOptions>,
 ): SpringOptions {
   return useMemo(() => createSpring(preset, overrides), [preset, overrides]);
 }
@@ -28,7 +34,9 @@ export function useSpring(
  *   const spring = useComponentSpring('modal');
  *   <motion.div transition={spring} />
  */
-export function useComponentSpring(component: keyof typeof componentSprings): SpringOptions {
+export function useComponentSpring(
+  component: keyof typeof componentSprings,
+): SpringOptions {
   return useMemo(() => componentSprings[component], [component]);
 }
 
@@ -40,10 +48,13 @@ export function useComponentSpring(component: keyof typeof componentSprings): Sp
  * @returns A transition object with type 'spring'
  */
 export function useSpringTransition(
-  preset: SpringPreset = 'smooth',
-  overrides?: Partial<SpringOptions>
+  preset: SpringPreset = "smooth",
+  overrides?: Partial<SpringOptions>,
 ) {
-  return useMemo(() => toSpringTransition(preset, overrides), [preset, overrides]);
+  return useMemo(
+    () => toSpringTransition(preset, overrides),
+    [preset, overrides],
+  );
 }
 
 /**
@@ -58,9 +69,9 @@ export function useSpringTransition(
  */
 export function useStaggeredSprings(
   count: number,
-  preset: SpringPreset = 'smooth',
+  preset: SpringPreset = "smooth",
   baseDelay: number = 0.1,
-  itemDelay: number = 0.05
+  itemDelay: number = 0.05,
 ): SpringOptions[] {
   return useMemo(() => {
     const spring = getSpring(preset);
@@ -78,7 +89,7 @@ export function useStaggeredSprings(
  * @param preset - Base spring preset
  * @returns Object with spring configs for different gesture states
  */
-export function useGestureSprings(preset: SpringPreset = 'smooth') {
+export function useGestureSprings(preset: SpringPreset = "smooth") {
   const baseSpring = useSpring(preset);
 
   return useMemo(
@@ -88,7 +99,7 @@ export function useGestureSprings(preset: SpringPreset = 'smooth') {
       hovering: { ...baseSpring, stiffness: 400, damping: 30 },
       tapping: { ...baseSpring, stiffness: 600, damping: 35 },
     }),
-    [baseSpring]
+    [baseSpring],
   );
 }
 
@@ -99,7 +110,7 @@ export function useGestureSprings(preset: SpringPreset = 'smooth') {
  * @param preset - Spring preset name
  * @returns Object with enter and exit spring configs
  */
-export function usePageTransitionSpring(preset: SpringPreset = 'smooth') {
+export function usePageTransitionSpring(preset: SpringPreset = "smooth") {
   const spring = useSpring(preset);
 
   return useMemo(
@@ -115,7 +126,7 @@ export function usePageTransitionSpring(preset: SpringPreset = 'smooth') {
         damping: 35,
       },
     }),
-    [spring]
+    [spring],
   );
 }
 
@@ -127,7 +138,7 @@ export function usePageTransitionSpring(preset: SpringPreset = 'smooth') {
  * @param preset - Spring preset name
  * @returns Interpolation function
  */
-export function useSpringInterpolation(preset: SpringPreset = 'smooth') {
+export function useSpringInterpolation(preset: SpringPreset = "smooth") {
   const spring = useSpring(preset);
 
   return useMemo(
@@ -140,6 +151,6 @@ export function useSpringInterpolation(preset: SpringPreset = 'smooth') {
       const velocity = tension * delta - friction * progress;
       return from + delta * progress + velocity * progress * (1 - progress);
     },
-    [spring]
+    [spring],
   );
 }

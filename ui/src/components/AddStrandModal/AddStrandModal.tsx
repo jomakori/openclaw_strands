@@ -1,14 +1,18 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useStrandsStore, useUIStore, useTagsStore } from '../../stores';
-import { Tag } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { useStrandsStore, useUIStore, useTagsStore } from "../../stores";
+import { Tag } from "lucide-react";
 
 export default function AddStrandModal() {
-  const [content, setContent] = useState('');
-  const [contentType, setContentType] = useState<'text' | 'link' | 'image' | 'file'>('text');
+  const [content, setContent] = useState("");
+  const [contentType, setContentType] = useState<
+    "text" | "link" | "image" | "file"
+  >("text");
   const [tags, setTags] = useState<string[]>([]);
-  const [tagInput, setTagInput] = useState('');
-  const [source, setSource] = useState<'manual' | 'whatsapp' | 'telegram' | 'slack' | 'import' | 'api'>('manual');
+  const [tagInput, setTagInput] = useState("");
+  const [source, setSource] = useState<
+    "manual" | "whatsapp" | "telegram" | "slack" | "import" | "api"
+  >("manual");
   const [metadata, setMetadata] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,7 +24,7 @@ export default function AddStrandModal() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!content.trim()) {
-      setError('Content is required');
+      setError("Content is required");
       return;
     }
     setIsSubmitting(true);
@@ -35,12 +39,12 @@ export default function AddStrandModal() {
           tags,
         },
       });
-      setContent('');
+      setContent("");
       setTags([]);
       closeAddModal();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create strand');
-      console.error('Failed to create strand:', err);
+      setError(err instanceof Error ? err.message : "Failed to create strand");
+      console.error("Failed to create strand:", err);
     } finally {
       setIsSubmitting(false);
     }
@@ -50,7 +54,7 @@ export default function AddStrandModal() {
     const trimmed = tagInput.trim().toLowerCase();
     if (trimmed && !tags.includes(trimmed)) {
       setTags([...tags, trimmed]);
-      setTagInput('');
+      setTagInput("");
     }
   };
 
@@ -59,7 +63,7 @@ export default function AddStrandModal() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && tagInput.trim()) {
+    if (e.key === "Enter" && tagInput.trim()) {
       e.preventDefault();
       handleAddTag();
     }
@@ -67,7 +71,9 @@ export default function AddStrandModal() {
 
   const suggestedTags = existingTags
     .map((t) => t.tag)
-    .filter((tag) => !tags.includes(tag) && tag.includes(tagInput.toLowerCase()))
+    .filter(
+      (tag) => !tags.includes(tag) && tag.includes(tagInput.toLowerCase()),
+    )
     .slice(0, 5);
 
   return (
@@ -109,14 +115,14 @@ export default function AddStrandModal() {
                 Type
               </label>
               <div className="flex flex-wrap gap-2">
-                {(['text', 'link', 'image', 'file'] as const).map((type) => (
+                {(["text", "link", "image", "file"] as const).map((type) => (
                   <button
                     key={type}
                     type="button"
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
                       contentType === type
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-surface-hover text-text-secondary hover:bg-surface-hover/80'
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-surface-hover text-text-secondary hover:bg-surface-hover/80"
                     }`}
                     onClick={() => setContentType(type)}
                     disabled={isSubmitting}
@@ -161,7 +167,7 @@ export default function AddStrandModal() {
                       className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-surface-hover rounded-lg hover:bg-surface-hover/80"
                       onClick={() => {
                         setTags([...tags, tag]);
-                        setTagInput('');
+                        setTagInput("");
                       }}
                     >
                       <Tag size={12} />
@@ -189,7 +195,9 @@ export default function AddStrandModal() {
                   </span>
                 ))}
                 {tags.length === 0 && (
-                  <p className="text-sm text-text-tertiary">No tags added yet.</p>
+                  <p className="text-sm text-text-tertiary">
+                    No tags added yet.
+                  </p>
                 )}
               </div>
             </div>
@@ -229,7 +237,7 @@ export default function AddStrandModal() {
                       type="text"
                       className="input"
                       placeholder="e.g., url, author"
-                      value={metadata.key || ''}
+                      value={metadata.key || ""}
                       onChange={(e) =>
                         setMetadata({ ...metadata, key: e.target.value })
                       }
@@ -244,7 +252,7 @@ export default function AddStrandModal() {
                       type="text"
                       className="input"
                       placeholder="e.g., https://example.com"
-                      value={metadata.value || ''}
+                      value={metadata.value || ""}
                       onChange={(e) =>
                         setMetadata({ ...metadata, value: e.target.value })
                       }
@@ -283,7 +291,7 @@ export default function AddStrandModal() {
                     Adding...
                   </>
                 ) : (
-                  'Add Strand'
+                  "Add Strand"
                 )}
               </button>
             </div>

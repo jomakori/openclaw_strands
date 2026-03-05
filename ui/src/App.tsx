@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
-import { useTagsStore, useStrandsStore, useUIStore } from './stores';
-import TagWebCanvas from './components/TagWebCanvas/TagWebCanvas';
-import BottomSheet from './components/BottomSheet/BottomSheet';
-import SearchTray from './components/SearchTray/SearchTray';
-import AddStrandModal from './components/AddStrandModal/AddStrandModal';
-import { Toaster } from 'react-hot-toast';
+import { useEffect } from "react";
+import { useTagsStore, useStrandsStore, useUIStore } from "./stores";
+import TagWebCanvas from "./components/TagWebCanvas/TagWebCanvas";
+import BottomSheet from "./components/BottomSheet/BottomSheet";
+import SearchTray from "./components/SearchTray/SearchTray";
+import AddStrandModal from "./components/AddStrandModal/AddStrandModal";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   const { fetchTags } = useTagsStore();
@@ -14,7 +14,7 @@ function App() {
   // Initial data fetching
   useEffect(() => {
     fetchTags();
-    fetchStrands('', []);
+    fetchStrands("", []);
   }, [fetchTags, fetchStrands]);
 
   return (
@@ -44,7 +44,12 @@ function App() {
           viewBox="0 0 24 24"
           stroke="currentColor"
         >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M12 4v16m8-8H4"
+          />
         </svg>
       </button>
 
@@ -52,7 +57,7 @@ function App() {
       <Toaster
         position="top-right"
         toastOptions={{
-          className: 'dark:bg-surface-dark dark:text-text-primary',
+          className: "dark:bg-surface-dark dark:text-text-primary",
           duration: 3000,
         }}
       />

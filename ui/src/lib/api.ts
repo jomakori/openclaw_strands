@@ -5,17 +5,17 @@
 
 // API base URL - can be overridden by environment variable
 export const API_BASE_URL =
-  (import.meta as any).env.VITE_API_BASE_URL || 'http://localhost:8765/api';
+  (import.meta as any).env.VITE_API_BASE_URL || "http://localhost:8765/api";
 
 /**
  * Default fetch configuration for API requests.
  */
 export const defaultFetchConfig: RequestInit = {
   headers: {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
+    "Content-Type": "application/json",
+    Accept: "application/json",
   },
-  credentials: 'include', // Include cookies for authentication
+  credentials: "include", // Include cookies for authentication
 };
 
 /**
@@ -27,9 +27,9 @@ export const defaultFetchConfig: RequestInit = {
  */
 export async function apiFetch<T = any>(
   endpoint: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<T> {
-  const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+  const url = `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
 
   const config: RequestInit = {
     ...defaultFetchConfig,
@@ -46,13 +46,13 @@ export async function apiFetch<T = any>(
     throw new ApiError(
       `API request failed: ${response.status} ${response.statusText}`,
       response.status,
-      await response.text().catch(() => '')
+      await response.text().catch(() => ""),
     );
   }
 
   // Handle empty responses (e.g., 204 No Content)
-  const contentType = response.headers.get('content-type');
-  if (contentType && contentType.includes('application/json')) {
+  const contentType = response.headers.get("content-type");
+  if (contentType && contentType.includes("application/json")) {
     return response.json();
   }
 
@@ -66,18 +66,21 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
-    public responseText?: string
+    public responseText?: string,
   ) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
   }
 }
 
 /**
  * Helper for GET requests.
  */
-export function apiGet<T = any>(endpoint: string, options?: RequestInit): Promise<T> {
-  return apiFetch<T>(endpoint, { ...options, method: 'GET' });
+export function apiGet<T = any>(
+  endpoint: string,
+  options?: RequestInit,
+): Promise<T> {
+  return apiFetch<T>(endpoint, { ...options, method: "GET" });
 }
 
 /**
@@ -86,11 +89,11 @@ export function apiGet<T = any>(endpoint: string, options?: RequestInit): Promis
 export function apiPost<T = any>(
   endpoint: string,
   data?: any,
-  options?: RequestInit
+  options?: RequestInit,
 ): Promise<T> {
   return apiFetch<T>(endpoint, {
     ...options,
-    method: 'POST',
+    method: "POST",
     body: data ? JSON.stringify(data) : undefined,
   });
 }
@@ -101,11 +104,11 @@ export function apiPost<T = any>(
 export function apiPut<T = any>(
   endpoint: string,
   data?: any,
-  options?: RequestInit
+  options?: RequestInit,
 ): Promise<T> {
   return apiFetch<T>(endpoint, {
     ...options,
-    method: 'PUT',
+    method: "PUT",
     body: data ? JSON.stringify(data) : undefined,
   });
 }
@@ -116,11 +119,11 @@ export function apiPut<T = any>(
 export function apiPatch<T = any>(
   endpoint: string,
   data?: any,
-  options?: RequestInit
+  options?: RequestInit,
 ): Promise<T> {
   return apiFetch<T>(endpoint, {
     ...options,
-    method: 'PATCH',
+    method: "PATCH",
     body: data ? JSON.stringify(data) : undefined,
   });
 }
@@ -128,8 +131,11 @@ export function apiPatch<T = any>(
 /**
  * Helper for DELETE requests.
  */
-export function apiDelete<T = any>(endpoint: string, options?: RequestInit): Promise<T> {
-  return apiFetch<T>(endpoint, { ...options, method: 'DELETE' });
+export function apiDelete<T = any>(
+  endpoint: string,
+  options?: RequestInit,
+): Promise<T> {
+  return apiFetch<T>(endpoint, { ...options, method: "DELETE" });
 }
 
 /**
@@ -160,7 +166,7 @@ export function clearAuthToken() {
 export async function checkApiHealth(): Promise<boolean> {
   try {
     const response = await fetch(`${API_BASE_URL}/health`, {
-      method: 'HEAD',
+      method: "HEAD",
       signal: AbortSignal.timeout(5000),
     });
     return response.ok;
@@ -175,20 +181,20 @@ export async function checkApiHealth(): Promise<boolean> {
  */
 export function createApiClient(baseEndpoint: string) {
   return {
-    get: <T = any>(path: string = '', options?: RequestInit) =>
+    get: <T = any>(path: string = "", options?: RequestInit) =>
       apiGet<T>(`${baseEndpoint}${path}`, options),
-    post: <T = any>(path: string = '', data?: any, options?: RequestInit) =>
+    post: <T = any>(path: string = "", data?: any, options?: RequestInit) =>
       apiPost<T>(`${baseEndpoint}${path}`, data, options),
-    put: <T = any>(path: string = '', data?: any, options?: RequestInit) =>
+    put: <T = any>(path: string = "", data?: any, options?: RequestInit) =>
       apiPut<T>(`${baseEndpoint}${path}`, data, options),
-    patch: <T = any>(path: string = '', data?: any, options?: RequestInit) =>
+    patch: <T = any>(path: string = "", data?: any, options?: RequestInit) =>
       apiPatch<T>(`${baseEndpoint}${path}`, data, options),
-    delete: <T = any>(path: string = '', options?: RequestInit) =>
+    delete: <T = any>(path: string = "", options?: RequestInit) =>
       apiDelete<T>(`${baseEndpoint}${path}`, options),
   };
 }
 
 // Pre-configured API clients for common resources
-export const strandsApi = createApiClient('/strands');
-export const tagsApi = createApiClient('/tags');
-export const importApi = createApiClient('/import');
+export const strandsApi = createApiClient("/strands");
+export const tagsApi = createApiClient("/tags");
+export const importApi = createApiClient("/import");

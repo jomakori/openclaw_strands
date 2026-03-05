@@ -1,11 +1,11 @@
-import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
-import type { UIStore, BottomSheetDetent } from '../types';
+import { create } from "zustand";
+import { devtools } from "zustand/middleware";
+import type { UIStore, BottomSheetDetent } from "../types";
 
 const initialState: UIStore = {
   searchTrayOpen: false,
   bottomSheetOpen: false,
-  bottomSheetDetent: 'peek',
+  bottomSheetDetent: "peek",
   addModalOpen: false,
   selectedTag: null,
   openSearchTray: () => {},
@@ -29,18 +29,26 @@ export const uiStore = create<UIStore>()(
       // Search tray
       openSearchTray: () => set({ searchTrayOpen: true }),
       closeSearchTray: () => set({ searchTrayOpen: false }),
-      toggleSearchTray: () => set((state) => ({ searchTrayOpen: !state.searchTrayOpen })),
+      toggleSearchTray: () =>
+        set((state) => ({ searchTrayOpen: !state.searchTrayOpen })),
 
       // Bottom sheet
       openBottomSheet: (tag?: string) =>
-        set({ bottomSheetOpen: true, selectedTag: tag || null, bottomSheetDetent: 'half' }),
-      closeBottomSheet: () => set({ bottomSheetOpen: false, selectedTag: null }),
-      setBottomSheetDetent: (detent: BottomSheetDetent) => set({ bottomSheetDetent: detent }),
+        set({
+          bottomSheetOpen: true,
+          selectedTag: tag || null,
+          bottomSheetDetent: "half",
+        }),
+      closeBottomSheet: () =>
+        set({ bottomSheetOpen: false, selectedTag: null }),
+      setBottomSheetDetent: (detent: BottomSheetDetent) =>
+        set({ bottomSheetDetent: detent }),
 
       // Add strand modal
       openAddModal: () => set({ addModalOpen: true }),
       closeAddModal: () => set({ addModalOpen: false }),
-      toggleAddModal: () => set((state) => ({ addModalOpen: !state.addModalOpen })),
+      toggleAddModal: () =>
+        set((state) => ({ addModalOpen: !state.addModalOpen })),
 
       // Tag selection
       selectTag: (tag: string | null) => set({ selectedTag: tag }),
@@ -48,6 +56,6 @@ export const uiStore = create<UIStore>()(
       // Reset UI state
       resetUI: () => set(initialState),
     }),
-    { name: 'ui-store' }
-  )
+    { name: "ui-store" },
+  ),
 );

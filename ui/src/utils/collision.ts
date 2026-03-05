@@ -215,7 +215,7 @@ export class SpatialGrid {
  * Returns an array of colliding pairs [idA, idB].
  */
 export function detectCollisions(
-  circles: Array<{ id: number; x: number; y: number; radius: number }>
+  circles: Array<{ id: number; x: number; y: number; radius: number }>,
 ): Array<[number, number]> {
   const collisions: Array<[number, number]> = [];
   for (let i = 0; i < circles.length; i++) {

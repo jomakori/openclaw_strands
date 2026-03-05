@@ -1,6 +1,6 @@
-import { useRef, useCallback } from 'react';
-import { useGesture } from '@use-gesture/react';
-import { useSpring, SpringOptions } from 'framer-motion';
+import { useRef, useCallback } from "react";
+import { useGesture } from "@use-gesture/react";
+import { useSpring, SpringOptions } from "framer-motion";
 
 export interface GestureConfig {
   /**
@@ -98,7 +98,12 @@ export function useGestures(config: GestureConfig = {}) {
     {
       onDrag: ({ offset: [dx, dy], dragging }) => {
         if (!pan && !drag) return;
-        const { left = -Infinity, right = Infinity, top = -Infinity, bottom = Infinity } = bounds;
+        const {
+          left = -Infinity,
+          right = Infinity,
+          top = -Infinity,
+          bottom = Infinity,
+        } = bounds;
         const x = Math.max(left, Math.min(right, initial.x + dx));
         const y = Math.max(top, Math.min(bottom, initial.y + dy));
         springX.set(x);
@@ -116,9 +121,10 @@ export function useGestures(config: GestureConfig = {}) {
         if (!wheel) return;
         event.preventDefault();
         const factor = 1.1;
-        const newScale = dy > 0
-          ? stateRef.current.scale / factor
-          : stateRef.current.scale * factor;
+        const newScale =
+          dy > 0
+            ? stateRef.current.scale / factor
+            : stateRef.current.scale * factor;
         const { minScale = 0.1, maxScale = 5 } = bounds;
         const clamped = Math.max(minScale, Math.min(maxScale, newScale));
         springScale.set(clamped);
@@ -134,7 +140,10 @@ export function useGestures(config: GestureConfig = {}) {
     {
       drag: {
         enabled: pan || drag,
-        from: () => [stateRef.current.x - initial.x, stateRef.current.y - initial.y],
+        from: () => [
+          stateRef.current.x - initial.x,
+          stateRef.current.y - initial.y,
+        ],
         bounds,
         rubberband: true,
       },
@@ -146,45 +155,80 @@ export function useGestures(config: GestureConfig = {}) {
         enabled: wheel,
         eventOptions: { passive: false },
       },
-    }
+    },
   );
 
   return {
     bind,
     state: stateRef.current,
     springs: { x: springX, y: springY, scale: springScale },
-    setTransform: useCallback((x: number, y: number, scale: number) => {
-      springX.set(x);
-      springY.set(y);
-      springScale.set(scale);
-      updateState({ x, y, scale });
-    }, [springX, springY, springScale, updateState]),
+    setTransform: useCallback(
+      (x: number, y: number, scale: number) => {
+        springX.set(x);
+        springY.set(y);
+        springScale.set(scale);
+        updateState({ x, y, scale });
+      },
+      [springX, springY, springScale, updateState],
+    ),
     reset: useCallback(() => {
       springX.set(initial.x);
       springY.set(initial.y);
       springScale.set(initial.scale);
-      updateState({ x: initial.x, y: initial.y, scale: initial.scale, dragging: false, pinching: false });
-    }, [initial.x, initial.y, initial.scale, springX, springY, springScale, updateState]),
+      updateState({
+        x: initial.x,
+        y: initial.y,
+        scale: initial.scale,
+        dragging: false,
+        pinching: false,
+      });
+    }, [
+      initial.x,
+      initial.y,
+      initial.scale,
+      springX,
+      springY,
+      springScale,
+      updateState,
+    ]),
   };
 }
 
 /**
  * Simplified hook for pan-only gestures.
  */
-export function usePanGesture(bounds?: GestureConfig['bounds']) {
-  return useGestures({ pan: true, pinch: false, wheel: false, drag: false, bounds });
+export function usePanGesture(bounds?: GestureConfig["bounds"]) {
+  return useGestures({
+    pan: true,
+    pinch: false,
+    wheel: false,
+    drag: false,
+    bounds,
+  });
 }
 
 /**
  * Simplified hook for zoom-only gestures (pinch + wheel).
  */
-export function useZoomGesture(bounds?: GestureConfig['bounds']) {
-  return useGestures({ pan: false, pinch: true, wheel: true, drag: false, bounds });
+export function useZoomGesture(bounds?: GestureConfig["bounds"]) {
+  return useGestures({
+    pan: false,
+    pinch: true,
+    wheel: true,
+    drag: false,
+    bounds,
+  });
 }
 
 /**
  * Hook for drag‑and‑drop gestures (with spring).
  */
-export function useDragGesture(bounds?: GestureConfig['bounds']) {
-  return useGestures({ pan: false, pinch: false, wheel: false, drag: true, bounds });
+export function useDragGesture(bounds?: GestureConfig["bounds"]) {
+  return useGestures({
+    pan: false,
+    pinch: false,
+    wheel: false,
+    drag: true,
+    bounds,
+  });
 }

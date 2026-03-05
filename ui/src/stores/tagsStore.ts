@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
-import { getTagStats } from '../api/tags';
-import type { TagStat, TagsStore } from '../types';
+import { create } from "zustand";
+import { devtools } from "zustand/middleware";
+import { getTagStats } from "../api/tags";
+import type { TagStat, TagsStore } from "../types";
 
 const initialState: TagsStore = {
   tags: [],
@@ -81,6 +81,6 @@ export const tagsStore = create<TagsStore>()(
       // Reset to initial state
       reset: () => set(initialState),
     }),
-    { name: 'tags-store' }
-  )
+    { name: "tags-store" },
+  ),
 );
